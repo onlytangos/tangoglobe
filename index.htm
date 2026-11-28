@@ -2746,9 +2746,13 @@ function eligePais(pais){
 let textosTipo = '';
 function anchoTipo(){   // tg2: el selector, del ancho de su sección del menú (CSS); en tg, del ancho de su tipo más ancho, medido aquí con cada uno
 }
+// tg2: como elegir en el selector de tg: con el evento change (el onchange del selector, si lo tiene, y las analíticas de la publicada: run.sh, eventos,
+// cuenta los change de selArea y selRol). Los selectores van ocultos: los cambian las listas de dónde, cómo y quién (2026-11-28, el usuario: "si añade como antes")
+const cambia = sel => sel.dispatchEvent(new Event('change', {bubbles: true}));
 // al pulsar un área (en World): como elegirla en el selector de antes
 function eligeArea(area){
   $('selArea').value = area;
+  cambia($('selArea'));
   lugarSel = ciudadSel = paisSel = null;
   soloBuscado = false;
   pinta();
@@ -2903,7 +2907,7 @@ function pintaCiudades(){
   if (area) for (const p of baseLugares) if (p.pais && p.pais != '-' && (!paisSel || p.area == area || enPais.includes(p.pais))) paises.set(p.pais, nombrePais(p.pais));
   if (paisSel) for (const p of posMapa) if (p.ciudad && enPais.includes(p.pais)) ciudades.set(ciudadDe(p), p.ciudad);
   // subir un nivel: el elegido, otra vez
-  const aArea = x => { $('selArea').value = x; areaPrevia = null; lugarSel = ciudadSel = paisSel = null; soloBuscado = false; pinta(); };
+  const aArea = x => { $('selArea').value = x; cambia($('selArea')); areaPrevia = null; lugarSel = ciudadSel = paisSel = null; soloBuscado = false; pinta(); };
   const aPais = () => { lugarSel = ciudadSel = null; soloBuscado = false; pinta(); };
   const filas = [];
   const fila = (nivel, nombre, n, abierta, elegido, pulsa, rama = nivel < 3) => {
@@ -4143,7 +4147,7 @@ $('menuBusca').addEventListener('click', () => { if (!isMovil() && menuCerrado){
 const TIPOS_QUIEN = [COM, PEO, ACA, ART];
 function pintaTipos(){
   const r = $('selRol').value || $('selRol').dataset.inicial || TODOS;
-  const elige = v => { $('selRol').value = v; $('selRol').onchange(); };
+  const elige = v => { $('selRol').value = v; cambia($('selRol')); };   // (con su onchange)
   for (const [id, quien] of [['tiposComo', false], ['tiposQuien', true]]){
     // las opciones de #selRol de esta sección; su grupo, la última en negrita de delante (opciones: los tipos de un grupo, .dentro)
     const ops = [...$('selRol').options].filter(o => TIPOS_QUIEN.includes(o.value) == quien), grupoDe = new Map();
