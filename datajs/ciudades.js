@@ -995,6 +995,7 @@ var CIUDADES_COORD = {
 "Switzerland|Gruyères": [46.5837, 7.0816],
 "Switzerland|Gümligen": [46.9351, 7.4985],
 "Switzerland|Lausanne": [46.5218, 6.6327],
+"Switzerland|Lugano": [46.0129, 8.9361],
 "Switzerland|Muri bei Bern": [46.9351, 7.4985],
 "Switzerland|Walkringen": [46.9474, 7.6205],
 "Switzerland|Zürich": [47.3769, 8.5417],

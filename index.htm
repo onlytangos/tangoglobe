@@ -539,7 +539,11 @@
   dialog .fuentes h3 { margin: 0 0 8px; font-family: var(--letraTitulo); font-weight: 500; }
   dialog .fuentes a { display: block; margin: 8px 0; overflow-wrap: anywhere; }
   #ficha { width: min(800px, 92vw); }
-  #ficha .cuerpo > img, #ficha .cuerpo > .sinfoto { width: min(50%, calc(var(--maxFoto) * 1.875)); }
+  /* el popup de la ficha: la foto un 50 % mayor (de 206 a 309 px: --maxFoto × 1,875 × 1,5) y todo el texto debajo (2026-11-29, el usuario: "popup de la ficha,
+     imagen 50% mayor y todo el texto debajo"); en el móvil, el ancho que hay sin la esquina del botón de cerrar */
+  #ficha .cuerpo { flex-direction: column; }
+  #ficha .cuerpo > img, #ficha .cuerpo > .sinfoto { width: min(calc(100% - 28px), calc(var(--maxFoto) * 2.8125)); }
+  #ficha .cuerpo > .texto { align-self: stretch; }
   #kkTexto { display: block; width: 100%; height: 190px; border: 0; }
   /* cerrar, copiar y descargar: botones de icono, arriba a la derecha */
   #dCerrar, #fCerrar, #aCerrar, #aBajar, #vCerrar, #pCerrar, #pBajar, #aCopiar, #pCopiar { position: absolute; top: 10px; right: 10px; z-index: 1; box-sizing: border-box; width: 30px; height: 30px;
