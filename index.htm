@@ -5,7 +5,7 @@
      (datajs/, ../datos/) y el popup de KoKoTango (atribucionkk.htm) -->
 <html lang="es">
 <head>
-<!-- el favicon: un disco de vinilo (2026-11-28, el usuario: "favicon mas estilo retro"); antes, la G en un cuadrado --><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='15.5' fill='%23161514'/><circle cx='16' cy='16' r='12.5' fill='none' stroke='%234a4742'/><circle cx='16' cy='16' r='10' fill='none' stroke='%234a4742'/><path d='M6.5 11.5A11 11 0 0 1 11.5 6.5' fill='none' stroke='%23fff' stroke-opacity='.35' stroke-width='1.6' stroke-linecap='round'/><circle cx='16' cy='16' r='6.5' fill='%23c9a227'/><circle cx='16' cy='16' r='4.6' fill='none' stroke='%23f3e9d2' stroke-width='.8'/><circle cx='16' cy='16' r='1.3' fill='%23161514'/></svg>">
+<!-- el favicon: img/globo.svg, el globo cartoon de la marca (2026-11-30, el usuario: "crea un logo del globo tipo cartoon"; un rato, un globo de líneas en el amarillo oscuro: "quita tangoglobe , una tango y el logo de un globo , el mismo logo para favicon", "un globo mas bonito"); antes, un disco de vinilo y, antes, la G en un cuadrado --><link rel="icon" type="image/svg+xml" href="img/globo.svg">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TG2</title>
@@ -56,12 +56,15 @@
     --amarillo: #ffd500; --rojo: #e53935; --verde: #43a047; --practica: #00fffe;
     --rojoClaro: #f19290; --verdeClaro: #98cb9a; --amarilloClaro: #ffe873; --practicaClaro: #73fffe;
     /* el calendario: los días, en dos grises por semanas alternas, sobre la tarjeta */
-    --calDia: #45443f; --calDiaImpar: #3b3a36;
+    --calDia: #45443f;   /* los días, todos en este gris (2026-11-30, el usuario: "quita el fondo gris oscuro deja el gris claro"); antes, las semanas alternas en #3b3a36 */
     /* y sus colores de los tipos (2026-11-28, el usuario: "para cal usar colores mas cromaticos", "colores calc mas armonicos", "usa colores mas proximos en la
        paleta para calc"): tonos vecinos y cálidos, alrededor del amarillo oscuro de la página (en OKLCH, de 38° a 175°: terracota, mostaza, oliva y salvia),
        cada tipo con su color de siempre a la vista (F rojizo, M amarillo, S verde, P azulado); sus claros, la ficha abierta */
     --calF: #d9704f; --calM: #eabe4a; --calS: #8db456; --calP: #5dc0a7;
     --calFClaro: #eeab97; --calMClaro: #fce2a4; --calSClaro: #c2dba5; --calPClaro: #afe5d5;
+    /* los favoritos en el calendario, los mismos tonos más brillantes 2026-11-30, el usuario: "tg/ quita las estrellas del cal , usa colores mas brillantes para los favoritos"; antes, una ★ */
+    /* más luminosos (2026-11-30, el usuario: "mas brillo para favoritos en el calc esta muy cerca los dos colores"; antes #ff6a3d #ffd21f #a8e63a #3ff2c9) */
+    --calFFav: #ffb49a; --calMFav: #fff7b0; --calSFav: #d8ff8f; --calPFav: #a3fff0;
     /* el mapa, en grises cálidos; lo elegido, con el acento */
     --mapaMar: #1b1a19; --mapaPais: #3a3934; --mapaArea: #4b4943; --mapaBorde: #6f6d65; --mapaLinea: #c2c0b6;
     --mapaMarca: #f2e2ae; --mapaAro: #d9bd6a; --mapaLugar: #c9a227; --mapaPaisSel: #c9a227;
@@ -95,8 +98,12 @@
   .menu { position: sticky; top: 0; z-index: 6; box-sizing: border-box; height: 100vh; height: 100dvh; display: flex; flex-direction: column; min-width: 0;
           background: var(--lateral); border-right: 1px solid var(--linea); }
   .menuCabeza { flex: none; display: flex; align-items: center; gap: 8px; height: 52px; padding: 0 12px; }
-  .marca { font-family: var(--letraTitulo); font-size: 21px; font-weight: 500; letter-spacing: -.01em; color: var(--texto); white-space: nowrap; overflow: hidden; }
-  .marca b { font-weight: 400; font-style: italic; color: var(--acento); }
+  .marca { font-family: var(--letraTitulo); font-size: 21px; font-weight: 500; letter-spacing: -.01em; color: var(--acento);   /* todo en dorado (2026-11-30) */
+          white-space: nowrap; overflow: hidden; }
+  /* la o de globe, el globo cartoon (img/globo.svg, el del favicon; 2026-11-30, el usuario: "usa el logo como la o de Globe"); un rato, tango y el globo
+     detrás, sin globe ("quita tangoglobe , una tango y el logo de un globo", "crea un logo del globo tipo cartoon", "aumenta logo 10%") */
+  .marca .globo { width: .72em; height: .72em; margin: 0 .04em; vertical-align: -.07em;   /* un 20 % más grande (2026-11-30, el usuario: "aumenta logo globe 20%"; antes .6em) */
+                  border: 1px solid #f5ecd7; border-radius: 50%; }   /* el borde crema, 1 px (2026-11-30, el usuario: "reduce el borde blanco a 1px"; antes, en el svg) */
   .menuBusca { flex: none; padding: 2px 12px 10px; }
   .busca { position: relative; display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 10px; box-sizing: border-box; cursor: text;
            border: 1px solid var(--linea); border-radius: 10px; background: var(--tarjeta); color: var(--texto3); }
@@ -146,7 +153,7 @@
   /* ---------- el contenido ---------- */
   .contenido { min-width: 0; display: flex; flex-direction: column; }
   /* arriba, fija: dónde estamos (las migas, clicables) y copiar su enlace; en el móvil, el botón del menú */
-  .cabecera { position: sticky; top: 0; z-index: 4; display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px 0 20px; box-sizing: border-box;   /* (2026-11-28, el usuario: "reducir padding migas 4px": 4 px menos arriba y abajo; antes, 52 de alto) */
+  .cabecera { position: sticky; top: 0; z-index: 4; display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px 0 20px; box-sizing: border-box;   /* (2026-11-28, el usuario: "reducir padding migas 4px": 4 px menos arriba y abajo; antes, 52 de alto; 2026-11-30, "reduce el padding de las migas y listado": otros 4, de 44 a 40) */
               background: var(--fondo); border-bottom: 1px solid var(--linea); }
   #bMenuMovil { display: none; margin-left: -8px; }
   .ruta { flex: 0 1 auto; min-width: 0; height: 100%; font-size: 15px; white-space: nowrap; overflow: hidden; }
@@ -165,7 +172,8 @@
   /* arriba, el mapa y el calendario, uno junto a otro; si uno está cerrado (su botón, una barra) o no hay calendario, uno sobre otro */
   /* los dos, pegados en una tarjeta, como la ficha de detalle su foto y su texto (2026-11-28, el usuario: "map y cal se quedan pegados como fichas detalle"; antes,
      dos tarjetas con 16 px entre ellas): el mapa, dentro, con sus esquinas redondeadas */
-  .vistas { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px; align-items: stretch; padding: 4px;
+  /* el mapa, un 10 % más estrecho y el calendario, un 10 % más ancho (2026-11-30, el usuario: "reduce ancho del mapa 10%, aumenta ancho cal 10%"; antes, mitad y mitad) */
+  .vistas { display: grid; grid-template-columns: minmax(0, 9fr) minmax(0, 11fr); gap: 4px; align-items: stretch; padding: 4px;
             background: var(--tarjeta); border: 1px solid var(--linea); border-radius: var(--radio); }
   .vistas > .tarjeta { border: 0; border-radius: 0; background: none; }
   .vistas > .tMapa { border-radius: calc(var(--radio) - 4px); }
@@ -178,7 +186,7 @@
   .tMapa { display: flex; flex-direction: column; overflow: hidden; }
   .zonaMapa { position: relative; flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
   .mapaCaja { position: relative; z-index: 0; flex: 1 1 auto; display: flex; min-height: 0; }
-  .mapa { flex: 1 1 auto; min-width: 0; min-height: 144px; }   /* (más bajo: al principio 250; luego 196, 166; 2026-11-28, el usuario: "reducir altura map y calc 10%": el del calendario) */
+  .mapa { flex: 1 1 auto; min-width: 0; min-height: 201px; }   /* 201 (2026-11-30, el usuario: "puedes aumentar un poco mas la altura"; un rato, 177): el último mes del calendario acaba con el mapa (2026-11-30, el usuario: "hay mas espacio para calc para aumentar la altura de los meses, iguala la altura con el mapa") */   /* (más bajo: al principio 250; luego 196, 166, 144; 2026-11-30, el usuario: "aumenta el alto de cal y map un 20%": 173, el del calendario) */
   #mapa.leaflet-container { background: var(--mapaMar); }
   .teselaBase { filter: sepia(.35) saturate(.8) brightness(.95); }
   .teselaNombres { filter: sepia(.3) brightness(.95); }
@@ -189,10 +197,12 @@
            border: 0; background: none; color: var(--texto2); font-size: 13.5px; white-space: nowrap; cursor: pointer; }
   #bMapa:not(:disabled):hover { background: var(--hover); color: var(--texto); }
   #bMapa:disabled { opacity: .5; cursor: default; }
-  .zonaMapa:has(.mapaCaja:not(.cerrado, .oculto)) #bMapa { position: absolute; z-index: 1; top: 8px; left: 8px; width: 28px; height: 28px; padding: 0; justify-content: center;
-                                                          border-radius: var(--radioPeq); background: rgba(31, 30, 29, .82); box-shadow: 0 1px 4px var(--sombra); }
+  .zonaMapa:has(.mapaCaja:not(.cerrado, .oculto)) #bMapa { position: absolute; z-index: 1; top: 3px; left: 11.5px; width: 16px; height: 16px; padding: 0; justify-content: center;   /* cuadrado, el mismo margen alrededor del icono y la misma altura (2026-11-30, el usuario: "mismo pagging logo mapa, manten altura"; antes 23 × 16) */
+                                                            /* como el del calendario, a su altura (2026-11-30, el usuario: "sube el logo de open map a la altura de open calc y del mismo tamaño los dos", "el logo de open table de calc a la misma altura tb"); antes, 28 px a 8 de arriba */
+                                                          border-radius: 5px; background: rgba(31, 30, 29, .82); box-shadow: 0 1px 4px var(--sombra); }
   .zonaMapa:has(.mapaCaja:not(.cerrado, .oculto)) #bMapa:hover { background: var(--lateral); }
-  .iMapa, .iCal { display: block; flex: none; width: 10px; height: 8px; color: var(--acento); }
+  /* el icono de abrir y cerrar el mapa y el calendario: el del menú (.ico), con la línea en horizontal (2026-11-30, el usuario: "los triangulos de abrir panel map y calc como el del menu , pero con una linea en medio horizontal"); antes, ▲ / ▼ en dorado */
+  .iPanel { width: 16px; height: 16px; }
   .aviso { padding: 10px 14px; color: var(--texto3); }
   .leaflet-tooltip { background: var(--texto); color: var(--lateral); border: 0; border-radius: 6px; font-size: 11px; line-height: 1.25; padding: 2px 6px; box-shadow: 0 1px 4px var(--sombra); }
   .leaflet-tooltip-top { margin-top: -4px; }
@@ -213,16 +223,15 @@
   #bCal:hover { background: var(--hoverFuerte); color: var(--texto); }
   #bCal.cerrado { flex: 1 1 auto; width: auto; height: 40px; padding: 0 14px; justify-content: flex-start; border-radius: var(--radio); }
   .calNota { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; color: var(--texto2); }
-  .calendario { position: relative; flex: none; height: 144px; box-sizing: border-box; overflow: hidden; border-radius: 4px; }   /* sin clic (en tg, cuadrados ↔ puntos) */
+  .calendario { position: relative; flex: none; height: 201px; box-sizing: border-box; overflow: hidden; border-radius: 4px; }   /* sin clic (en tg, cuadrados ↔ puntos) */
   .calendario.unMes, .calendario.semana { height: auto; }
   .calendario.unMes .calTabla { height: auto; }
   .calendario.unMes .calTabla td, .calendario.unMes .calTabla th { height: calc(1px + 7px * var(--nfilas, 4)); }
-  .calTabla { height: auto; table-layout: fixed; border-collapse: separate; border-spacing: 0 3px; }   /* 3 px entre meses (2026-11-28, el usuario: "meses quedan muy juntos", "separa mas las lineas de los meses usando ese espacio libre"; en tg, 1) */
-  .calTabla td, .calTabla th { height: 7px; }
-  .calTabla th { width: 20px; padding: 0; font-family: var(--letraNum); font-size: 8.5px; line-height: 7px; font-weight: 400; letter-spacing: .03em; text-align: center; color: var(--texto2); white-space: nowrap; }   /* los meses, a máquina y más pequeños: con aire entre ellos (2026-11-28, el usuario: "cal text months muy juntos") */
+  .calTabla { height: auto; table-layout: fixed; border-collapse: separate; border-spacing: 0 3px; }   /* 3 px entre meses (2026-11-30, el usuario: "sube a 3px"; un rato, 6, 5, 1 y 2: "2px entre lineas en calc", "sepapracion lineas calc 1px entre meses", "sube el interlineado al doble", "reduce 1px entre lineas en calc"); antes 3 px entre meses (2026-11-28, el usuario: "meses quedan muy juntos", "separa mas las lineas de los meses usando ese espacio libre"; en tg, 1) */
+  .calTabla td, .calTabla th { height: 12px; }   /* CAL_ALTO_ANYO */
+  .calTabla th { width: 20px; padding: 0; font-family: var(--letraNum); font-size: 8.5px; line-height: 12px; font-weight: 400; letter-spacing: .03em; text-align: center; color: var(--texto2); white-space: nowrap; }   /* los meses, a máquina y más pequeños: con aire entre ellos (2026-11-28, el usuario: "cal text months muy juntos") */
   .calTabla td { padding: 0; font-size: 0; line-height: 0; }
   .calTabla td.d { background: var(--calDia); vertical-align: middle; }
-  .calTabla td.impar { background: var(--calDiaImpar); }
   .calTabla td.d.lF { background: var(--calF); }
   .calTabla td.d.lM { background: var(--calM); }
   .calTabla td.d.lS { background: var(--calS); }
@@ -234,11 +243,11 @@
   .calendario:not(.semana) .calTabla td.d.lleno.calSel { background: var(--colSel, var(--blanco)); }
   .calendario .calTabla td[data-sel="F"] i.lF, .calendario .calTabla td[data-sel="S"] i.lS,
   .calendario .calTabla td[data-sel="M"] i.lM, .calendario .calTabla td[data-sel="P"] i.lP { background: var(--colSel); }
-  .calTabla td.conFav { position: relative; }
-  .calTabla .calFav { position: absolute; left: 50%; top: 50%; transform: translate(-50%, calc(-50% - .055em)); z-index: 2; pointer-events: none;
-                      font-size: 11px; line-height: 1; font-weight: normal; color: var(--amarillo); text-shadow: 0 0 2px var(--negro), 0 0 1px var(--negro); }
-  .calTabla .calFav::before { content: "★"; }
-  .calendario.unMes .calTabla .calFav, .calendario.semana .calTabla .calFav { font-size: 16px; }
+  /* los favoritos: su día (la celda, su franja, la línea o la barra de la semana) en el tono brillante de su tipo; sin estrella */
+  .calTabla td.d.lF.fav, .calTabla .cal i.lF.fav, .calendario.semana .linea.lF.fav, .calendario.semana .hora.lF.fav { background: var(--calFFav); }
+  .calTabla td.d.lM.fav, .calTabla .cal i.lM.fav, .calendario.semana .linea.lM.fav, .calendario.semana .hora.lM.fav { background: var(--calMFav); }
+  .calTabla td.d.lS.fav, .calTabla .cal i.lS.fav, .calendario.semana .linea.lS.fav, .calendario.semana .hora.lS.fav { background: var(--calSFav); }
+  .calTabla td.d.lP.fav, .calTabla .cal i.lP.fav, .calendario.semana .linea.lP.fav, .calendario.semana .hora.lP.fav { background: var(--calPFav); }
   .calTabla .cal { display: grid; grid-template-rows: repeat(var(--nAnyo, 4), var(--hAnyo, 3px)); row-gap: 0; grid-template-columns: 100%; justify-items: start; align-content: start; height: 100%; box-sizing: border-box; padding-top: 0; }
   .calTabla .cal i { display: block; width: var(--wAnyo, 3px); height: var(--hAnyo, 3px); border-radius: 50%; margin-left: var(--dx, 1px); }
   .calTabla .cal i.lF { background: var(--calF); }
@@ -258,8 +267,8 @@
   .calendario.semana .calTabla td, .calendario.semana .calTabla th { height: 48px; vertical-align: top; position: relative; }
   .calendario.semana .calTabla td.d { background: none; }
   .calendario.semana .fondo { position: absolute; left: 0; right: 0; background: var(--calDia); }
-  .calendario.semana td.impar .fondo { background: var(--calDiaImpar); }
   .calendario .calTabla tr.dias td, .calendario .calTabla tr.dias th { height: 16px; font-size: 10px; line-height: 16px; text-align: center; color: var(--texto2); vertical-align: middle; }
+  .calTabla tr.dias i.lunes { display: inline-block; width: 3px; height: 3px; border-radius: 50%; background: currentColor; vertical-align: middle; }   /* el punto de los lunes (2026-11-30, el usuario: "cambia las M de clac por puntos") */
   .calendario .calTabla tr.dias th { font-size: inherit; line-height: 0; padding: 0 2px 2px 0; }
   .calendario:not(.semana) .calTabla tr.dias td { text-align: left; overflow: visible; white-space: nowrap; }
   .calendario.semana .fondo.arriba { top: 0; height: 10px; }
@@ -283,9 +292,10 @@
   #bAgendas button:not(:disabled):hover { background: var(--hover); color: var(--texto); border-color: var(--lineaFuerte); }
   .vistas:has(#calendario.oculto) #bAgendas { padding: 0 10px 10px; }
   /* see by month: un botón cuadrado arriba a la derecha (sin la barra de abajo: su sitio, para separar los meses); el calendario, a su izquierda */
-  #bAgendas:has(> #bAgenda3:not(.oculto)) { position: absolute; top: 0; right: 4px; margin: 0; padding: 0; }
-  #bAgendas #bAgenda3 { flex: none; display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border-radius: 6px; }
-  #bAgendas #bAgenda3 .ico { width: 15px; height: 15px; }
+  #bAgendas:has(> #bAgenda3:not(.oculto)) { position: absolute; top: 2px; right: 4px;   /* su icono, a la altura del de abrir el calendario (2026-11-30, el usuario: "sube el logo de open map a la altura de open calc y del mismo tamaño los dos", "el logo de open table de calc a la misma altura tb") */
+                                            margin: 0; padding: 0; }
+  #bAgendas #bAgenda3 { flex: none; display: grid; place-items: center; width: 23px; height: 16px; padding: 0; border-radius: 6px; }
+  #bAgendas #bAgenda3 .ico { width: 16px; height: 16px; }   /* como los de abrir el mapa y el calendario (2026-11-30; un rato, 15 px y 2 más arriba: "sube logo de abrir tabla en cal 2px") */
   .tCal:has(#bAgenda3:not(.oculto)) #calendario { margin-right: 26px; }
   .vistas:has(#calendario.oculto) #bAgendas:has(> #bAgenda3:not(.oculto)) { top: 8px; right: 8px; }   /* con el calendario oculto, en su barra (▼ calendar) */
 
@@ -298,7 +308,7 @@
              border: 1px solid var(--linea); border-radius: var(--radioPeq); background: var(--tarjeta); color: var(--texto2); font-size: 13px; font-weight: 600; }
   .bCuadro:hover { border-color: var(--lineaFuerte); color: var(--texto); background: var(--tarjetaAlta); }
   #bContador.activo { background: var(--acentoSuave); border-color: var(--acento); color: var(--acentoTexto); }
-  #bListado .iBoton { display: block; width: 16px; height: 16px; color: currentColor; }
+  #bListado .iBoton { display: block; width: 16px; height: 16px; color: currentColor; position: relative; top: -2px; }   /* 2 px más arriba (2026-11-30, el usuario: "sube 2px el logo de parrilla/listado") */
   option { background: var(--tarjeta); color: var(--texto); }
   option:checked { background: var(--acentoSuave); color: var(--texto); }
   @supports (appearance: base-select) {
@@ -430,8 +440,8 @@
 
   .listado { display: flex; flex-direction: column; gap: 8px; box-sizing: border-box; font-size: 15px; }
   .listado.filas { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; gap: 0; }
-  .listado .fila { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; column-gap: 14px; align-items: center; min-height: 42px; box-sizing: border-box;
-                   padding: 5px 16px 5px 14px; border-bottom: 1px solid var(--linea); border-left: 2px solid transparent; cursor: pointer; }
+  .listado .fila { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; column-gap: 14px; align-items: center; min-height: 36px; box-sizing: border-box;
+                   padding: 3px 16px 3px 14px;   /* (2026-11-30, el usuario: "reduce el padding de las migas y listado": 3 px arriba y abajo y 36 de alto; antes, 5 y 42) */ border-bottom: 1px solid var(--linea); border-left: 2px solid transparent; cursor: pointer; }
   .listado .fila:last-child { border-bottom: 0; }
   .listado .fila:hover { background: var(--hover); }
   .listado .fila.abierta { background: var(--acentoSuave); border-left-color: var(--acento); }
@@ -452,11 +462,10 @@
   .fila .fIconos a { display: block; padding: 4px; margin: -4px; border-radius: 6px; }
   .fila .fIconos a:hover { background: var(--hoverFuerte); }
   .listado .fila:has(.fIconos a:hover):not(.abierta) { background: none; }
-  .fila .fMini { align-self: stretch; height: auto; min-height: 1.4em; aspect-ratio: 16 / 9; width: auto; contain: size; object-fit: cover; justify-self: end; border-radius: 4px; display: block; }
+  .fila .fMini { margin-left: 8px;   /* 8 px más lejos del nombre (2026-11-30, el usuario: "separa un poco el texto del nombre de la imagen en el listado") */
+               align-self: stretch; height: auto; min-height: 1.4em; aspect-ratio: 16 / 9; width: auto; contain: size; object-fit: cover; justify-self: end; border-radius: 4px; display: block; }
   .fila .fMini.sinfoto { background: var(--sinfoto); }
   .fila .fMini.logo { object-fit: contain; background: var(--blanco); }
-  .estrella { color: var(--amarillo); margin-right: 4px; }
-  .estrella.go { color: var(--rojo); }
   /* el logo de cada tipo: su letra en un círculo (relleno con el color del tipo: F, M, S, P) */
   .logoTipo { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; flex: none; width: 1.4em; height: 1.4em; margin-right: 8px;
               border: 1.5px solid currentColor; border-radius: 50%; font-family: var(--letra); font-size: .7em; font-weight: 700; font-style: normal; line-height: 1; vertical-align: .08em; }
@@ -468,8 +477,11 @@
   .logoTipo.lS { background: var(--verde); border-color: var(--verde); color: var(--blanco); }
   .logoTipo.lP { background: var(--practica); border-color: var(--practica); color: var(--negro); }
   .fila .logoTipo.lM { color: var(--negro); } .fila .logoTipo.lF, .fila .logoTipo.lS { color: var(--blanco); } .fila .logoTipo.lP { color: var(--negro); }
-  .logoTipo.l★, .fila .logoTipo.l★ { color: var(--amarillo); }
-  .logoTipo.l★ > span { position: relative; top: -1px; font-size: calc(1em + 4px); }
+  /* los favoritos, sin estrella (2026-11-30, el usuario: "favorito sin estrella solo circulo grueso amarillo, en el select, y el listado quitar la estrella y poner borde amarillo en el logo"): su logo, un círculo amarillo grueso; con el logo de su tipo, ese logo con borde amarillo */
+  .logoTipo.l★ { border: .3em solid var(--amarillo); }
+  .logoTipo.l★ > span { display: none; }
+  .logoTipo.fav { border: .2em solid var(--amarillo); }
+  .logoTipo.lM.fav { box-shadow: inset 0 0 0 .12em var(--negro); }   /* la milonga ya es amarilla: un aro oscuro dentro del borde, para que se vea */
   .vacio { padding: 28px 16px; text-align: center; color: var(--texto3); }
   .vacio button { margin-top: 12px; padding: 6px 12px; font-size: 13px; cursor: pointer; background: var(--tarjetaAlta); color: var(--texto); border: 1px solid var(--linea); border-radius: var(--radioPeq); }
   .vacio button:hover { border-color: var(--lineaFuerte); }
@@ -597,8 +609,6 @@
   .sesion .hora { display: block; line-height: 1.25; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .sesion .hora .guion { display: inline-block; width: .35em; text-align: center; }
   .sesion.local { font-weight: bold; }
-  .pNom .estrella, .pNom .estrella.go { color: var(--rojo); }
-  .pNom .estrella { font-size: calc(1em + 6px); }
   .pNom .logoTipo { margin-right: 3px; }
   .sesion .logoTipo { margin: 0; }
   .pNom .pLocal { color: var(--agTexto); }
@@ -656,7 +666,7 @@
     .cabecera { padding: 0 10px 0 16px; }
     .paneles { padding: 10px 10px 16px; gap: 10px; }
     .vistas, .vistas:has(.mapaCaja.cerrado, .mapaCaja.oculto):has(#calendario.oculto) { grid-template-columns: minmax(0, 1fr); gap: 4px; }
-    .mapa { min-height: 122px; }
+    .mapa { min-height: 146px; }   /* (un 20 % más, 2026-11-30; antes 122) */
     .fotoCiudad img, .fotoCiudad canvas { aspect-ratio: auto; height: 120px; }
     #estado { padding: 0 12px; }
     .detalle { padding: 14px; }
@@ -671,7 +681,8 @@
  <nav id="menu" class="menu sinContadores" aria-label="menu">
   <div class="menuCabeza">
    <button id="bMenu" class="bIcono" type="button" aria-label="close menu" aria-expanded="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9.5 4v16"/></svg></button>
-   <span class="marca">tango<b>globe</b></span>
+   <!-- la marca, tanglobe (2026-11-30, el usuario: "pon tanglobe"), en dorado y sin cursiva ("tanglobe sin italica , todo en dorado"), con el globo cartoon como su o ("usa el logo como la o de Globe") -->
+   <span class="marca">tangl<img class="globo" src="img/globo.svg" alt="o">be</span>
   </div>
   <div class="menuBusca" id="menuBusca">
    <label class="busca"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="buscar" type="search" placeholder="search tango…" autocomplete="off"></label>
@@ -1213,11 +1224,12 @@ function logoTipo(letra, soloBorde = false){   // soloBorde: sin el color de su 
   s.setAttribute('aria-hidden', 'true');
   return s;
 }
-function estrella(estado){   // la de los favoritos: ★, el primer carácter de su nombre; roja si es go (.estrella.go), amarilla si no
-  const s = document.createElement('span');
-  s.className = 'estrella' + (estado == 'go' ? ' go' : '');
-  s.textContent = '★';
-  s.setAttribute('aria-label', 'favorite');
+// el logo de una ficha con su favorito (2026-11-30, el usuario: "favorito sin estrella solo circulo grueso amarillo, en el select, y el listado quitar la estrella y poner borde amarillo en el logo"): con el logo de su tipo (conTipo), ese logo con borde amarillo (.fav); sin él, el de favorite (el círculo
+// amarillo grueso). Antes, una ★ delante del nombre (estrella; roja si era go)
+function logoFav(p, conTipo = true){
+  if (!conTipo || !letraTipo(p)) return logoTipo(LETRA_TIPO[FAV]);
+  const s = logoTipo(letraTipo(p));
+  if (favorito(p)) s.classList.add('fav');
   return s;
 }
 // los favoritos (aux.js: var favoritos, [nombre, ciudad, estado]; publicada, con los datos cifrados): una ficha lo es si es de su misma ciudad y todas las
@@ -1895,6 +1907,8 @@ function pintaCalendario(lineas, visible, soloDias, anyo, semana, favs = []){   
   // ahí empieza o acaba alguno
   const CON_LINEA = ['F', 'S'];   // (y cualquier evento no regular de varios días: su barra, de su primer día al último; 2026-11-16, "cal si es evento no regular poner barras")
   const tramos = new Map(), tramo = k => tramos.get(k) || tramos.set(k, {ini: false, fin: false, medio: false}).get(k);
+  // los favoritos (con events, festival y favorite): clave -> sus tipos ese día, en el tono brillante de su tipo (2026-11-30, el usuario: "tg/ quita las estrellas del cal , usa colores mas brillantes para los favoritos")
+  const favPs = new Set(favs.map(f => f.p)), favDias = new Map(), esFav = (k, l) => !!(favDias.get(k) && favDias.get(k).has(l));
   const regularesVistas = new Set(), eventosVistos = new Set();   // (cada regular, una vez; con events, cada evento no regular, que viene en una línea por día, también)
   const vale = k => !soloDias || soloDias.includes(new Date(CAL_DESDE.getFullYear(), CAL_DESDE.getMonth() + Math.floor(k / 32), k % 32).getDay());
   for (const {p, dia} of lineas){   // las líneas del listado, todas (o las caras de la parrilla): el calendario lo refleja (2026-11-15, el usuario: "calendario refleja el listado", "debe cargar el listado completo")
@@ -1920,31 +1934,13 @@ function pintaCalendario(lineas, visible, soloDias, anyo, semana, favs = []){   
     for (const k of ks){
       if (!marcas.has(k)) marcas.set(k, new Set());
       marcas.get(k).add(l);
+      if (favPs.has(p)) (favDias.get(k) || favDias.set(k, new Set()).get(k)).add(l);
     }
     if ((CON_LINEA.includes(l) || (leeEvt(p.fechaOrig) || {}).ini) && ks.length > 1) ks.forEach((k, i) => { const t = tramo(l + k); if (i == 0) t.ini = true; else if (i == ks.length - 1) t.fin = true; else t.medio = true; });
   }
   for (const p of anyo){
     if (CAL_TIPOS.includes(letraTipo(p))) for (const k of diasCalendario(p)) if (vale(k)) conEventos.add(Math.floor(k / 32));
   }
-  // con events (y festival), los favoritos: una ★ amarilla en su día, encima de lo que haya (2026-11-17, el usuario: "cal add fav to events as yellow start"); también las
-  // milongas y prácticas, que con events no salen en el calendario. Un evento, en su primer día (su barra dice los demás); una regular, cada vez del listado
-  // Sobre la marca del festival (su fila con puntos, su línea en la semana), 2 px más grande (2026-11-17, el usuario: "situa la estrella de fav sobre el festival y
-  // +2px"; antes, en el centro del día y, en la semana, arriba a la derecha): diasFav, clave -> la letra de su tipo (el festival manda)
-  const diasFav = new Map(), favVistos = new Set();
-  for (const {p, dia} of favs){
-    const evt = !dia || diasEvt(p);
-    if (evt && favVistos.has(p)) continue;
-    favVistos.add(p);
-    const k = diasLinea(p, evt ? null : dia)[0], l = letraTipo(p);
-    if (k !== undefined && vale(k) && (!diasFav.has(k) || l == 'F')) diasFav.set(k, l);
-  }
-  const estrellaCal = (td, k, y) => {   // y: el centro de la estrella, en px desde arriba de la celda (sin él, en medio)
-    if (!diasFav.has(k)) return;
-    td.classList.add('conFav');
-    const b = td.appendChild(document.createElement('b'));
-    b.className = 'calFav';
-    if (y !== undefined) b.style.top = y + 'px';
-  };
   // la celda del día k (clave: fila * 32 + día): cuadrados, rellena del color del que manda; puntos, cada tercio el de su tipo (un mes o la semana, cada cuarto)
   const cuatro = vista != 'anyo';
   let filasCelda = cuatro ? CAL_FILAS4 : CAL_FILAS;   // (el mes: solo las de los tipos que salen en él)
@@ -1954,7 +1950,7 @@ function pintaCalendario(lineas, visible, soloDias, anyo, semana, favs = []){   
     // cuadrados, con un solo tipo en el calendario: la celda entera de su color; con varios (events: festival y seminar; crazy mode: los cuatro), una franja por
     // tipo, cada uno en su fila, como los puntos (2026-11-18, el usuario: "sel evetns en cal debe mostrar una linea para cada : festival, seminar", "los events
     // son una linea por cada color", "en crazy mode tambien"; antes, la celda entera del que mandaba: festival > milonga > seminario > práctica)
-    if (!calPuntos && filasCelda.length < 2){ const l = (cuatro ? CAL_TIPOS : CAL_SOLIDO).find(x => ls.has(x)); if (l) td.classList.add('lleno', 'l' + l); return; }
+    if (!calPuntos && filasCelda.length < 2){ const l = (cuatro ? CAL_TIPOS : CAL_SOLIDO).find(x => ls.has(x)); if (l) td.classList.add('lleno', 'l' + l, ...(esFav(k, l) ? ['fav'] : [])); return; }
     const caja = td.appendChild(document.createElement('span'));
     caja.className = 'cal';
     // puntos: cada tercio de la celda, el suyo (2026-11-15, el usuario: "calendario, primera fila solo festival, segunda fila solo seminario, tercera fila
@@ -1963,7 +1959,7 @@ function pintaCalendario(lineas, visible, soloDias, anyo, semana, favs = []){   
       const l = tipos.find(x => ls.has(x));
       if (!l) return;
       const i = caja.appendChild(document.createElement('i'));
-      i.className = 'l' + l;
+      i.className = 'l' + l + (esFav(k, l) ? ' fav' : '');
       i.style.gridRow = n + 1;
       if (!calPuntos) return i.classList.add('franja');   // (cuadrados: su franja, de todo el ancho)
       const t = tramos.get(l + k);   // un festival o un seminario de varios días: su trozo de línea (redondeada al empezar y al acabar)
@@ -2005,7 +2001,7 @@ function pintaCalendario(lineas, visible, soloDias, anyo, semana, favs = []){   
       if (b <= a) b += 24;   // pasa de medianoche: 25, 26, 27... (2026-11-15, el usuario: "si el evento es mas de las 24 usar 25,26,27.."; un rato, hasta las 24 de su día)
       const k = calClave(dia);
       if (!horas.has(k)) horas.set(k, []);
-      horas.get(k).push([a, b, letraTipo(p)]);
+      horas.get(k).push([a, b, letraTipo(p), favPs.has(p)]);
       h0 = Math.min(h0, a); h1 = Math.max(h1, b);
     }
     // lo que se muestra, y nada más (2026-11-15, el usuario: "en week adaptar a los que muestras, solo fest una linea por ejemplo"): arriba, una línea por cada tipo
@@ -2030,7 +2026,7 @@ function pintaCalendario(lineas, visible, soloDias, anyo, semana, favs = []){   
     tr_.appendChild(th);
     for (let k = 0; k < DIAS_VISTA; k++){
       const d = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate() + k), td = tr_.insertCell();
-      td.className = 'd' + ((d.getDay() + 6) % 7 >= 5 ? ' impar' : '');   // el fin de semana, en el otro gris (hoy, sin resaltar: 2026-11-15, el usuario: "no resaltes hoy en cal")
+      td.className = 'd';   // todos en el mismo gris (2026-11-30, el usuario: "quita el fondo gris oscuro deja el gris claro"); antes, el fin de semana en el otro gris (hoy, sin resaltar: 2026-11-15, el usuario: "no resaltes hoy en cal")
       td.dataset.k = calClave(d);   // su clave, para iluminarlo (iluminaCal)
       td.style.height = ALTO_CELDA + 'px';
       const fondo = (top, alto) => { const i = td.appendChild(document.createElement('i')); i.className = 'fondo'; i.style.top = top + 'px'; i.style.height = alto + 'px'; };   // detrás
@@ -2042,18 +2038,16 @@ function pintaCalendario(lineas, visible, soloDias, anyo, semana, favs = []){   
         if (!s.has(kk)) continue;
         const i = td.appendChild(document.createElement('i')), prev = k > 0 && s.has(calClave(new Date(d.getFullYear(), d.getMonth(), d.getDate() - 1))),
               next = k < DIAS_VISTA - 1 && s.has(calClave(new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1)));
-        i.className = 'linea l' + l + (prev ? '' : ' ini') + (next ? '' : ' fin');
+        i.className = 'linea l' + l + (prev ? '' : ' ini') + (next ? '' : ' fin') + (esFav(kk, l) ? ' fav' : '');
         i.style.top = 1 + 7 * tiposLinea.indexOf(l) + 'px';   // la primera línea arriba; la otra, debajo
       }
-      const lFav = diasFav.get(calClave(d));   // un favorito ese día: sobre la línea de su tipo (festival, seminario); sin ella, arriba
-      estrellaCal(td, calClave(d), tiposLinea.includes(lFav) ? 1 + 7 * tiposLinea.indexOf(lFav) + 3 : 4);
-      for (const l of todoElDia.get(calClave(d)) || []) (horas.get(calClave(d)) || horas.set(calClave(d), []).get(calClave(d))).unshift([h0, h1, l]);
+      for (const l of todoElDia.get(calClave(d)) || []) (horas.get(calClave(d)) || horas.set(calClave(d), []).get(calClave(d))).unshift([h0, h1, l, esFav(calClave(d), l)]);
       const unaSola = new Set((horas.get(calClave(d)) || []).map(x => x[2])).size < 2;   // solo milongas o solo prácticas: su barra, del ancho de las dos (el usuario: "si solo una barra ocupa el espacio de las dos")
-      for (const [a, b, l] of horas.get(calClave(d)) || []){
+      for (const [a, b, l, fav] of horas.get(calClave(d)) || []){
         const y0 = y(a), y1 = y(b);
         if (y1 <= y0) continue;
         const i = td.appendChild(document.createElement('i'));
-        i.className = 'hora l' + l;
+        i.className = 'hora l' + l + (fav ? ' fav' : '');
         i.style.left = (l == 'P' && !unaSola ? 3 + mitad + 2 : 3) + 'px';   // milongas a la izquierda, prácticas a la derecha
         i.style.width = (unaSola ? 2 * mitad + 2 : mitad) + 'px';
         i.style.top = y0 + 'px';
@@ -2101,10 +2095,6 @@ function pintaCalendario(lineas, visible, soloDias, anyo, semana, favs = []){   
     tabla.style.setProperty('--hAnyo', alto + 'px');
     tabla.style.setProperty('--wAnyo', tamPunto + 'px');
   }
-  // con puntos, y con cuadrados en franjas (varios tipos), la estrella en el centro de la fila de su tipo, la del festival (el año, --hAnyo cada una; el mes, 1 px
-  // arriba y 6 + 1 cada una; 2026-11-18, el usuario: "en cal, la estrella va en su linea de festival"); con la celda entera o sin su fila, en medio
-  const altoFilaCal = parseFloat(tabla.style.getPropertyValue('--hAnyo')) || CAL_ALTO_ANYO;
-  const filaFav = k => { const n = calPuntos || filasCelda.length > 1 ? filasCelda.findIndex(t => t.includes(diasFav.get(k))) : -1; return n < 0 ? undefined : unMes ? 1 + 7 * n + 3 : (n + .5) * altoFilaCal; };
   for (const m of filas){
     const {primero, hueco, ult} = meses[m];
     const tr_ = tabla.insertRow(), th = document.createElement('th');
@@ -2118,10 +2108,9 @@ function pintaCalendario(lineas, visible, soloDias, anyo, semana, favs = []){   
       if (dia < 1 || dia > ult) continue;
       const d = new Date(primero.getFullYear(), primero.getMonth(), dia);
       if (d < hoy) continue;   // los días de antes de hoy, sin celda (2026-11-15, el usuario: "no muestres los dias anteriores a hoy en el calendario")
-      td.className = 'd' + (Math.floor((hueco + dia - 1) / 7) % 2 ? ' impar' : '');   // las semanas, de lunes a domingo, en grises alternos (hoy, sin resaltar: "no resaltes hoy en cal"; antes, más claro y, con cuadrados, un punto negro)
+      td.className = 'd';   // todos en el mismo gris (2026-11-30, el usuario: "quita el fondo gris oscuro deja el gris claro"); antes, las semanas, de lunes a domingo, en grises alternos (hoy, sin resaltar: "no resaltes hoy en cal"; antes, más claro y, con cuadrados, un punto negro)
       td.dataset.k = m * 32 + dia;   // su clave (calClave), para iluminarlo (iluminaCal)
       pintaDia(td, m * 32 + dia);
-      estrellaCal(td, m * 32 + dia, filaFav(m * 32 + dia));
     }
   }
   // arriba, la leyenda (2026-11-15, el usuario: "leyenda year o moth poner dia del mes", "mejor solo el primer dia de la semana en la leyenda"): solo los lunes;
@@ -2131,7 +2120,7 @@ function pintaCalendario(lineas, visible, soloDias, anyo, semana, favs = []){   
   const {primero: p0, ult: u0} = meses[filas[0]];
   for (let c = 0; c < cols; c++){
     const td = leyenda.insertCell();
-    if (!unMes){ if (c % 7 == 0) td.textContent = tr(DIAS_SEM[1])[0]; continue; }   // (las columnas empiezan en lunes)
+    if (!unMes){ if (c % 7 == 0) td.appendChild(document.createElement('i')).className = 'lunes'; continue; }   // el año: un punto en cada lunes (2026-11-30, el usuario: "cambia las M de clac por puntos"); antes, su inicial (M)   // (las columnas empiezan en lunes)
     const dia = diaDe(filas[0], c), d = new Date(p0.getFullYear(), p0.getMonth(), dia);
     if (dia < 1 || dia > u0 || d < hoy || d.getDay() != 1) continue;
     td.textContent = dia;
@@ -2192,8 +2181,11 @@ function dibujaPuntos(div){
 // las columnas del calendario, de ancho entero: el del nombre del mes (25 px) y cols de lo que quepa en el panel, redondeado hacia abajo (la tabla, de ese
 // ancho); --dx, dónde va el punto (tam px) en su celda, centrado a píxel entero. Así cada punto se pinta igual (el usuario: "no tienen los mismos pixel")
 // tg2: el panel del mapa y el calendario, más bajo (2026-11-28, el usuario: "alto panel mapa y cal 20% menos", luego "mapa,calc 15% menos alto" y "reducir
-// altura map y calc 10%"): la fila del año, 7 px (en tg, 12; un rato, 10 y 8), y las horas de la semana, 36 (en tg, 60; un rato, 48 y 40)
-const CAL_ALTO_ANYO = 7, CAL_ALTO_HORAS = 36;
+// altura map y calc 10%"): la fila del año, 7 px (en tg, 12; un rato, 10 y 8), y las horas de la semana, 36 (en tg, 60; un rato, 48 y 40). Luego un 20 % más
+// (2026-11-30, el usuario: "aumenta el alto de cal y map un 20%": el calendario y el mapa, de 144 a 173 px): la fila del año, 9; las horas, 43
+// Con 3 px entre meses (2026-11-30, el usuario: "sube a 3px"; un rato, 6, 5, 1 y 2 px), la fila del año, 12 px, y el calendario y el mapa, 201 px (antes 10 y 177; "puedes aumentar un poco mas la altura"): el
+// último mes acaba con el mapa (2026-11-30, el usuario: "hay mas espacio para calc para aumentar la altura de los meses, iguala la altura con el mapa"); un rato, filas de 9 y 8 px vacíos abajo
+const CAL_ALTO_ANYO = 12, CAL_ALTO_HORAS = 43;
 const CAL_TH = 25;   // la columna 1 (los meses): el botón del triángulo abierto, 23 px, y 2 de hueco a su derecha (2026-11-16, el usuario: "separa 2px dere y abajo del expansor"; antes 23: "col1 en cal mismo ancho que el boton triangulo"; y antes 25)
 // la fila de la leyenda (los días), arriba, y en su primera celda, la de los meses, el ocultador ▲ (2026-11-16, el usuario: "los dias arriba, fuente +2px,
 // primera columna expansor y meses centrados"; antes, debajo, y el ocultador en la línea de encima del calendario)
@@ -2218,10 +2210,12 @@ new ResizeObserver(() => { const w = $('calendario').clientWidth; if (w && w != 
 // mapa: a la vista, solo el triángulo (▲, ocultar); oculto, el triángulo y el texto (▼ calendar, mostrar). Se queda en el navegador (tg.calOculto)
 // (tg2: sus claves en el navegador, tg2.*, no las de tg: 2026-11-28, el usuario: "NO COMPARTIR NADA tg2/ es independiente de tg/", "lo que estaba fuera
 // de tg/ si, lo que esta dentro de tg/ no se comparte")
+// el icono de abrir y cerrar el mapa y el calendario: el del menú, con la línea en medio en horizontal (2026-11-30, el usuario: "los triangulos de abrir panel map y calc como el del menu , pero con una linea en medio horizontal"); antes, ▲ abierto / ▼ cerrado
+const ICONO_PANEL = '<svg class="ico iPanel" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 12h18"/></svg>';
 let calOculto = (() => { try { return localStorage.getItem('tg2.calOculto') == '1'; } catch (e) { return false; } })();
 function pintaBotonCal(){
   const b = $('bCal');
-  b.innerHTML = '<svg class="iCal" viewBox="0 0 12 10" aria-hidden="true"><path d="' + (calOculto ? 'M0 0h12L6 10z' : 'M0 10L6 0l6 10z') + '" fill="currentColor"/></svg>' + (calOculto ? tr('calendar') : '');
+  b.innerHTML = ICONO_PANEL + (calOculto ? tr('calendar') : '');   // el icono del menú con la línea en horizontal (2026-11-30, el usuario: "los triangulos de abrir panel map y calc como el del menu , pero con una linea en medio horizontal"); antes, ▲ / ▼
   b.setAttribute('aria-label', calOculto ? 'show calendar' : 'hide calendar');
   b.classList.toggle('cerrado', calOculto);   // (cerrado, de todo el ancho)
 }
@@ -2406,10 +2400,9 @@ let lugarSel = null, sinEncuadre = false, areaPrevia = null;
 let mapaAbierto = true;
 let mapaPendiente = null;
 // el triángulo del botón map: hacia arriba con el mapa abierto (al pulsarlo, se cierra), hacia abajo cerrado
-const iconoMapa = () => '<svg class="iMapa" viewBox="0 0 12 10" aria-hidden="true"><path d="' + (mapaAbierto ? 'M0 10L6 0l6 10z' : 'M0 0h12L6 10z') + '" fill="currentColor"/></svg>';
 // el botón, como el ocultador del calendario (2026-11-16, el usuario: "boton abrir mapa y calendar iguales, pequeños"): abierto, solo el triángulo (▲); cerrado,
 // el triángulo y map (▼ map); sin mapa, • map
-const textoBotonMapa = hay => { const b = $('bMapa'); b.innerHTML = !hay ? '• ' + tr('map') : iconoMapa() + (mapaAbierto ? '' : tr('map')); b.setAttribute('aria-label', !hay ? 'map' : mapaAbierto ? 'hide map' : 'show map'); };
+const textoBotonMapa = hay => { const b = $('bMapa'); b.innerHTML = !hay ? '• ' + tr('map') : ICONO_PANEL + (mapaAbierto ? '' : tr('map')); b.setAttribute('aria-label', !hay ? 'map' : mapaAbierto ? 'hide map' : 'show map'); };
 // el panel de la izquierda, a la mitad con el mapa y el calendario cerrados ("los dos cerrados panel izq se reduce 50%")
 // (tg2: el mapa y el calendario, en su fila del contenido: si uno se cierra, se ponen uno sobre otro; lo hace el CSS con :has, en .vistas)
 const ajustaPanel = () => {};
@@ -3338,10 +3331,9 @@ function pinta(){
     textos.className = 'fTexto';
     c.appendChild(textos);
     const nombre = span('fNombre', '', textos);   // el título, estrechado como la fecha: su texto en una caja (fNomCaja) que corta con … (fNomTexto)
-    if (conTipo && letraTipo(p)) nombre.append(logoTipo(letraTipo(p)));   // el logo de su tipo, delante del nombre
-    // un favorito, tras él, la ★ en su círculo, el logo de favorite del selector (2026-11-18, el usuario: "pon el circulo en el listado para el logo de favoritos
-    // como en el select"; antes, la ★ suelta, el primer carácter del nombre, y un rato amarilla también la de go: "la estrella de fav en el listado en amarilla")
-    if (favorito(p)) nombre.append(logoTipo(LETRA_TIPO[FAV]));
+    // el logo de su tipo, delante del nombre; un favorito, con borde amarillo y, sin el logo de su tipo, el de favorite (el círculo amarillo) (2026-11-30, el usuario: "favorito sin estrella solo circulo grueso amarillo, en el select, y el listado quitar la estrella y poner borde amarillo en el logo");
+    // antes, tras el logo, la ★ en su círculo
+    if (conTipo && letraTipo(p) || favorito(p)) nombre.append(logoFav(p, conTipo));
     // una source, sin el último trozo de su dominio: hongkongtango.com -> hongkongtango, agendadeltango.com Madrid -> agendadeltango Madrid (2026-11-11, el usuario:
     // "para mostar las sources en el listado quita el ultimo subdominio (ej .com)")
     // con R en condensed, una regular mensual (o cada dos semanas), sus semanas tras el nombre: Milonga X (1ª3ª) (2026-11-18, el usuario: "(R) condensed => ...
@@ -3416,7 +3408,7 @@ function pintaParrilla(lista){
     const pie = document.createElement('figcaption');
     const nom = document.createElement('span');
     nom.textContent = p.nombre;
-    if (favorito(p)) nom.prepend(estrella(favorito(p)));
+    if (favorito(p)) nom.prepend(logoTipo(LETRA_TIPO[FAV]));   // la parrilla: el círculo amarillo de favorite (2026-11-30; antes, la ★)
     pie.appendChild(nom);
     pie.onclick = () => abreFicha(p);
     fig.appendChild(pie);
@@ -3644,10 +3636,9 @@ function botonNombre(p, conLogo = true, soloLatino = false, conLocal = false){  
   b.type = 'button';
   b.className = 'pNom';
   b.textContent = soloLatino ? sinIdioma(p.nombre) : p.nombre;
-  if (favorito(p)) b.prepend(estrella(favorito(p)));
   const local = soloLatino ? sinIdioma(localDe(p)) : localDe(p);
-  if (conLocal && sinAcentos(local) != sinAcentos(b.textContent.replace(/^★/, ''))){ const s = document.createElement('span'); s.className = 'pLocal'; s.textContent = local + ' - '; b.prepend(s); }   // (sin sala, solo su nombre)
-  if (conLogo && letraTipo(p)) b.prepend(logoTipo(letraTipo(p)));
+  if (conLocal && sinAcentos(local) != sinAcentos(b.textContent)){ const s = document.createElement('span'); s.className = 'pLocal'; s.textContent = local + ' - '; b.prepend(s); }   // (sin sala, solo su nombre)
+  if (conLogo && letraTipo(p) || favorito(p)) b.prepend(logoFav(p, conLogo));   // el favorito, con borde amarillo o su círculo (2026-11-30; antes, la ★)
   if (!repiteReg && frecuencia(p)) b.appendChild(document.createElement('small')).textContent = ' ' + frecuencia(p);   // (en condensed; en expand, cada una en su fecha)
   b.onclick = () => fichaEncima(p);
   return b;
