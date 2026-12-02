@@ -2,7 +2,7 @@
 <!-- app.tg2/index.htm — tangoglobe 2: lo mismo que app.tg (elementos, eventos y funciones), con el interfaz al estilo de Claude web: a la izquierda, el menú
      plegable (cómo, dónde, cuándo, quién); a la derecha, el contenido en tres paneles: mapa y calendario arriba, el listado debajo (en el móvil, uno sobre otro).
      Independiente de app.tg: nada de dentro de app.tg/ (sus copias de img/ y leaflet/; sus claves en el navegador, tg2.*); lo de fuera, común: los datos
-     (datajs/, ../datos/) y el popup de KoKoTango (atribucionkk.htm) -->
+     (datajs/, ../datos/) y el popup de KoKoTango (atkk.htm) -->
 <html lang="es">
 <head>
 <!-- el favicon: img/globo.svg, el globo cartoon de la marca (2026-11-30, el usuario: "crea un logo del globo tipo cartoon"; un rato, un globo de líneas en el amarillo oscuro: "quita tangoglobe , una tango y el logo de un globo , el mismo logo para favicon", "un globo mas bonito"); antes, un disco de vinilo y, antes, la G en un cuadrado --><link rel="icon" type="image/svg+xml" href="img/globo.svg">
@@ -40,7 +40,7 @@
     --ejes: "SOFT" 50, "WONK" 0; --ejesTitulo: "SOFT" 100, "WONK" 1;   /* Fraunces: el texto, algo blando; los títulos, del todo y con sus rasgos torcidos */
     --maxFoto: 110px;   /* (= ANCHO_CARA) */
     --anchoMenu: 230px; --anchoRail: 56px;
-    --altoTira: 30px; --altoFila: 32px;
+    --altoTira: 24px; --altoFila: 32px;   /* las opciones del menú, 24 px (2026-12-02, el usuario: «reduce el interlineado en el menu y las opciones»; antes, 30) */
     --altoEstado: 46px;   /* la primera línea del listado (#estado): la ficha abierta la tapa con su margen negativo */
     --radio: 12px; --radioPeq: 8px;
 
@@ -62,9 +62,6 @@
        cada tipo con su color de siempre a la vista (F rojizo, M amarillo, S verde, P azulado); sus claros, la ficha abierta */
     --calF: #d9704f; --calM: #eabe4a; --calS: #8db456; --calP: #5dc0a7;
     --calFClaro: #eeab97; --calMClaro: #fce2a4; --calSClaro: #c2dba5; --calPClaro: #afe5d5;
-    /* los favoritos en el calendario, los mismos tonos más brillantes 2026-11-30, el usuario: "tg/ quita las estrellas del cal , usa colores mas brillantes para los favoritos"; antes, una ★ */
-    /* más luminosos (2026-11-30, el usuario: "mas brillo para favoritos en el calc esta muy cerca los dos colores"; antes #ff6a3d #ffd21f #a8e63a #3ff2c9) */
-    --calFFav: #ffb49a; --calMFav: #fff7b0; --calSFav: #d8ff8f; --calPFav: #a3fff0;
     /* el mapa, en grises cálidos; lo elegido, con el acento */
     --mapaMar: #1b1a19; --mapaPais: #3a3934; --mapaArea: #4b4943; --mapaBorde: #6f6d65; --mapaLinea: #c2c0b6;
     --mapaMarca: #f2e2ae; --mapaAro: #d9bd6a; --mapaLugar: #c9a227; --mapaPaisSel: #c9a227;
@@ -115,7 +112,7 @@
   .secciones { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding: 2px 6px 12px; }
   .sec + .sec { margin-top: 2px; }
   /* primer nivel: cómo, dónde, cuándo, quién; cada uno se despliega (varios a la vez) y se recuerda en el navegador */
-  .secCabeza { display: flex; align-items: center; gap: 10px; width: 100%; height: 36px; padding: 0 8px; box-sizing: border-box; border: 0; border-radius: var(--radioPeq);
+  .secCabeza { display: flex; align-items: center; gap: 10px; width: 100%; height: 30px;   /* (antes, 36: «reduce el interlineado en el menu») */ padding: 0 8px; box-sizing: border-box; border: 0; border-radius: var(--radioPeq);
                background: none; color: var(--texto); font-size: 14px; text-align: left; cursor: pointer; }
   .secCabeza:hover { background: var(--hover); }
   .secCabeza > .ico:first-child { color: var(--texto2); }
@@ -140,7 +137,7 @@
   /* la barra de iconos: el menú plegado (escritorio); un clic en una sección lo abre con ella */
   .app.menuCerrado .menu { overflow: hidden; }
   .app.menuCerrado .marca, .app.menuCerrado .secNom, .app.menuCerrado .secValor, .app.menuCerrado .iFlecha,
-  .app.menuCerrado .secCuerpo, .app.menuCerrado #buscar, .app.menuCerrado #info .kkNom, .app.menuCerrado .selIdioma, .app.menuCerrado #bContador { display: none; }
+  .app.menuCerrado .secCuerpo, .app.menuCerrado #buscar, .app.menuCerrado #info .kkNom, .app.menuCerrado .selIdioma { display: none; }
   .app.menuCerrado .menuCabeza, .app.menuCerrado .menuBusca, .app.menuCerrado .secciones, .app.menuCerrado .menuPie { padding-left: 0; padding-right: 0; justify-content: center; }
   .app.menuCerrado .secciones { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 4px; }
   .app.menuCerrado .sec + .sec { margin-top: 0; }
@@ -213,7 +210,7 @@
   .marcaLista { box-sizing: border-box; border-radius: 2px; background: var(--mapaMarca); color: var(--negro); }
   .marcaLista > div { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; font-size: 8px; line-height: 1; }
 
-  /* ---------- el panel del calendario (el de tg: su tabla, sus vistas año, mes y semana, cuadrados o puntos) ---------- */
+  /* ---------- el panel del calendario (el de tg: su tabla, sus vistas año, mes y semana: el año y el mes, un mapa de calor; la semana, sus barras de horas) ---------- */
   .tCal { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 0 4px 0 8px; }
   .vistas:has(#calendario.oculto) .tCal { padding: 0; gap: 0; }
   .calBarra { flex: none; display: flex; align-items: center; gap: 4px; min-width: 0; }
@@ -223,47 +220,38 @@
   #bCal:hover { background: var(--hoverFuerte); color: var(--texto); }
   #bCal.cerrado { flex: 1 1 auto; width: auto; height: 40px; padding: 0 14px; justify-content: flex-start; border-radius: var(--radio); }
   .calNota { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; color: var(--texto2); }
-  .calendario { position: relative; flex: none; height: 201px; box-sizing: border-box; overflow: hidden; border-radius: 4px; }   /* sin clic (en tg, cuadrados ↔ puntos) */
-  .calendario.unMes, .calendario.semana { height: auto; }
-  .calendario.unMes .calTabla { height: auto; }
-  .calendario.unMes .calTabla td, .calendario.unMes .calTabla th { height: calc(1px + 7px * var(--nfilas, 4)); }
+  .calendario { position: relative; flex: none; height: 201px; box-sizing: border-box; overflow: hidden; border-radius: 4px; }   /* sin clic (en tg, cuadrados ↔ puntos); el año y el mes, de la altura del mapa */
+  .calendario.semana { height: auto; }
   .calTabla { height: auto; table-layout: fixed; border-collapse: separate; border-spacing: 0 3px; }   /* 3 px entre meses (2026-11-30, el usuario: "sube a 3px"; un rato, 6, 5, 1 y 2: "2px entre lineas en calc", "sepapracion lineas calc 1px entre meses", "sube el interlineado al doble", "reduce 1px entre lineas en calc"); antes 3 px entre meses (2026-11-28, el usuario: "meses quedan muy juntos", "separa mas las lineas de los meses usando ese espacio libre"; en tg, 1) */
-  .calTabla td, .calTabla th { height: 12px; }   /* CAL_ALTO_ANYO */
+  .calTabla td, .calTabla th { height: 12px; }   /* la fila del año */
   .calTabla th { width: 20px; padding: 0; font-family: var(--letraNum); font-size: 8.5px; line-height: 12px; font-weight: 400; letter-spacing: .03em; text-align: center; color: var(--texto2); white-space: nowrap; }   /* los meses, a máquina y más pequeños: con aire entre ellos (2026-11-28, el usuario: "cal text months muy juntos") */
   .calTabla td { padding: 0; font-size: 0; line-height: 0; }
-  .calTabla td.d { background: var(--calDia); vertical-align: middle; }
-  .calTabla td.d.lF { background: var(--calF); }
-  .calTabla td.d.lM { background: var(--calM); }
-  .calTabla td.d.lS { background: var(--calS); }
-  .calTabla td.d.lP { background: var(--calP); }
+  .calTabla td.d { position: relative; background: var(--calDia); vertical-align: middle; }
+  /* el mapa de calor del año y del mes (2026-12-02, el usuario: "para calc las vistas year,moth,week con mapa de calor como week"): cada día, todo su alto, una
+     columna por tipo, como las barras de la semana (la milonga a la izquierda, la práctica a la derecha), con la intensidad de cuántas fichas tiene (--calor,
+     de pintaCalendario: de .3 a 1).
+     Antes, la celda entera del color del tipo que mandaba o, con varios, una franja por tipo (y en tg, puntos) */
+  .calTabla i.calor { position: absolute; top: 0; bottom: 0; opacity: var(--calor, 1); }   /* su columna (left, width), la de su tipo en la vista */
+  .calTabla i.calor.lF { background: var(--calF); }
+  .calTabla i.calor.lM { background: var(--calM); }
+  .calTabla i.calor.lS { background: var(--calS); }
+  .calTabla i.calor.lP { background: var(--calP); }
+  .calTabla td[data-sel="F"] i.calor.lF, .calTabla td[data-sel="M"] i.calor.lM,
+  .calTabla td[data-sel="S"] i.calor.lS, .calTabla td[data-sel="P"] i.calor.lP { opacity: 1; }   /* la ficha abierta (su tipo), entera */
   .calTabla td[data-sel="F"] { --colSel: var(--calFClaro); }
   .calTabla td[data-sel="S"] { --colSel: var(--calSClaro); }
   .calTabla td[data-sel="M"] { --colSel: var(--calMClaro); }
   .calTabla td[data-sel="P"] { --colSel: var(--calPClaro); }
-  .calendario:not(.semana) .calTabla td.d.lleno.calSel { background: var(--colSel, var(--blanco)); }
   .calendario .calTabla td[data-sel="F"] i.lF, .calendario .calTabla td[data-sel="S"] i.lS,
   .calendario .calTabla td[data-sel="M"] i.lM, .calendario .calTabla td[data-sel="P"] i.lP { background: var(--colSel); }
-  /* los favoritos: su día (la celda, su franja, la línea o la barra de la semana) en el tono brillante de su tipo; sin estrella */
-  .calTabla td.d.lF.fav, .calTabla .cal i.lF.fav, .calendario.semana .linea.lF.fav, .calendario.semana .hora.lF.fav { background: var(--calFFav); }
-  .calTabla td.d.lM.fav, .calTabla .cal i.lM.fav, .calendario.semana .linea.lM.fav, .calendario.semana .hora.lM.fav { background: var(--calMFav); }
-  .calTabla td.d.lS.fav, .calTabla .cal i.lS.fav, .calendario.semana .linea.lS.fav, .calendario.semana .hora.lS.fav { background: var(--calSFav); }
-  .calTabla td.d.lP.fav, .calTabla .cal i.lP.fav, .calendario.semana .linea.lP.fav, .calendario.semana .hora.lP.fav { background: var(--calPFav); }
-  .calTabla .cal { display: grid; grid-template-rows: repeat(var(--nAnyo, 4), var(--hAnyo, 3px)); row-gap: 0; grid-template-columns: 100%; justify-items: start; align-content: start; height: 100%; box-sizing: border-box; padding-top: 0; }
-  .calTabla .cal i { display: block; width: var(--wAnyo, 3px); height: var(--hAnyo, 3px); border-radius: 50%; margin-left: var(--dx, 1px); }
-  .calTabla .cal i.lF { background: var(--calF); }
-  .calTabla .cal i.lS { background: var(--calS); }
-  .calTabla .cal i.lM { background: var(--calM); }
-  .calTabla .cal i.lP { background: var(--calP); }
-  .calTabla .cal i.tramo, .calTabla .cal i.franja { justify-self: stretch; width: auto; border-radius: 0; margin-left: 0; }
-  .calTabla .cal i.tramo.ini { margin-left: 1px; border-radius: 2px 0 0 2px; }
-  .calTabla .cal i.tramo.fin { margin-right: 1px; border-radius: 0 2px 2px 0; }
-  .calendario.unMes .calTabla .cal { grid-template-rows: repeat(var(--nfilas, 4), 6px); row-gap: 1px; padding-top: 1px; }
-  .calendario.unMes .calTabla .cal i { width: 6px; height: 6px; }
-  .calendario.unMes .calTabla .cal i.tramo, .calendario.unMes .calTabla .cal i.franja { width: auto; }
-  .calendario.unMes .calTabla .cal i.tramo.ini { border-radius: 3px 0 0 3px; }
-  .calendario.unMes .calTabla .cal i.tramo.fin { border-radius: 0 3px 3px 0; }
-  .calendario canvas.puntosCal { position: absolute; left: 0; top: 0; transform-origin: 0 0; pointer-events: none; }
-  .calendario.conLienzo .cal i:not(.tramo) { visibility: hidden; }
+  /* el mapa de calor, sin favoritos (2026-12-02, el usuario: «mapa de calor sin favoritos»; antes, su día en el tono brillante de su tipo y entero) */
+  /* el mes, la tabla clásica de un calendario (2026-12-02, el usuario: "para month representamos el mes como la tabla clasica del calendario"): de lunes a
+     domingo, una fila por semana (--semanas, de 4 a 6) del alto que deje el año (201 px), 3 px entre los días; su número arriba a la izquierda, sobre su calor */
+  .calendario.unMes .calTabla { border-spacing: 3px; }
+  .calendario.unMes .calTabla td, .calendario.unMes .calTabla th { height: calc((201px - 16px - 3px * (var(--semanas, 5) + 2)) / var(--semanas, 5)); vertical-align: top; }
+  .calendario.unMes .calTabla td .num { position: relative; z-index: 1; display: block; padding: 3px 4px; font-family: var(--letraNum); font-size: 10px; line-height: 10px;
+                                        text-align: left; color: var(--texto); text-shadow: 0 0 2px var(--negro), 0 0 2px var(--negro); }
+  .calendario.unMes .calTabla td.pasado .num { color: var(--texto3); text-shadow: none; }   /* los que ya pasaron: su número, sin color */
   .calendario.semana .calTabla td, .calendario.semana .calTabla th { height: 48px; vertical-align: top; position: relative; }
   .calendario.semana .calTabla td.d { background: none; }
   .calendario.semana .fondo { position: absolute; left: 0; right: 0; background: var(--calDia); }
@@ -271,6 +259,7 @@
   .calTabla tr.dias i.lunes { display: inline-block; width: 3px; height: 3px; border-radius: 50%; background: currentColor; vertical-align: middle; }   /* el punto de los lunes (2026-11-30, el usuario: "cambia las M de clac por puntos") */
   .calendario .calTabla tr.dias th { font-size: inherit; line-height: 0; padding: 0 2px 2px 0; }
   .calendario:not(.semana) .calTabla tr.dias td { text-align: left; overflow: visible; white-space: nowrap; }
+  .calendario.unMes .calTabla tr.dias td { text-align: center; }   /* el mes: los días de la semana, centrados en su columna */
   .calendario.semana .fondo.arriba { top: 0; height: 10px; }
   .calendario.semana .fondo.abajo { top: 12px; height: 36px; }
   .calendario.semana .linea { position: absolute; left: 0; right: 0; height: 6px; }
@@ -278,8 +267,16 @@
   .calendario.semana .linea.lS { top: 5px; background: var(--calS); }
   .calendario.semana .linea.ini { left: 2px; border-top-left-radius: 3px; border-bottom-left-radius: 3px; }
   .calendario.semana .linea.fin { right: 2px; border-top-right-radius: 3px; border-bottom-right-radius: 3px; }
-  .calendario.semana .guia { position: absolute; left: 0; right: 0; height: 1px; background: var(--guia); }
-  .calendario.semana .hora { position: absolute; opacity: .75; }   /* (más cromático: en tg, .5; donde coinciden, aún más intenso) */
+  .calendario.semana .guia { position: absolute; z-index: 1; left: 0; right: 0; height: 1px; background: var(--guia); }   /* encima de las barras de los días (2026-12-02, el usuario: «separador tb en los dias en calc week»; antes, debajo: solo se veían en el gris) */
+  /* y una vertical entre los días, como las de las horas (2026-12-02, el usuario: «linea separador tb vertical en calc week») */
+  .calendario.semana .calTabla td.d + td.d::after { content: ''; position: absolute; z-index: 1; top: 0; bottom: 0; left: 0; width: 1px; background: var(--guia); }
+  /* la semana, un mapa de calor como el año y el mes (2026-12-02, el usuario: «haz mapa de calor en las tres»): cada media hora de cada tipo y la línea de
+     festival y seminario, con la intensidad de cuántas fichas (--calor); un rato, cada barra al 25 % («opcion 6 a 25%»); antes, al 75 % (en tg, .5). La
+     ficha abierta (su tipo), entera, como en el año y el mes */
+  .calendario.semana .hora, .calendario.semana .linea { opacity: var(--calor, 1); }
+  .calendario.semana .hora { position: absolute; }
+  .calendario.semana td[data-sel="F"] .lF, .calendario.semana td[data-sel="M"] .lM,
+  .calendario.semana td[data-sel="S"] .lS, .calendario.semana td[data-sel="P"] .lP { opacity: 1; }
   .calendario.semana .hora.lM { background: var(--calM); }
   .calendario.semana .hora.lP { background: var(--calP); }
   .calendario.semana .hora.lF { background: var(--calF); }
@@ -307,7 +304,6 @@
   .bCuadro { flex: none; display: grid; place-items: center; width: var(--altoFila); height: var(--altoFila); padding: 0; box-sizing: border-box; cursor: pointer;
              border: 1px solid var(--linea); border-radius: var(--radioPeq); background: var(--tarjeta); color: var(--texto2); font-size: 13px; font-weight: 600; }
   .bCuadro:hover { border-color: var(--lineaFuerte); color: var(--texto); background: var(--tarjetaAlta); }
-  #bContador.activo { background: var(--acentoSuave); border-color: var(--acento); color: var(--acentoTexto); }
   #bListado .iBoton { display: block; width: 16px; height: 16px; color: currentColor; position: relative; top: -2px; }   /* 2 px más arriba (2026-11-30, el usuario: "sube 2px el logo de parrilla/listado") */
   option { background: var(--tarjeta); color: var(--texto); }
   option:checked { background: var(--acentoSuave); color: var(--texto); }
@@ -337,12 +333,12 @@
   .ciudadesMapa > span.sel .num { color: inherit; }
   .ciudadesMapa > span.cero, .ciudadesMapa > span.cero:hover { background: none; color: var(--texto3); cursor: default; }
   /* los tres niveles: área, país y ciudad, cada uno más adentro; las ramas, con su flecha (▸ cerrada, ▾ abierta) */
-  .ciudadesMapa > span.mundo { padding-left: 24px; }   /* World, sin flecha: su nombre, con los de las áreas */
   .ciudadesMapa > span.n2 { padding-left: 20px; }
-  .ciudadesMapa > span.n3 { padding-left: 50px; }
+  .ciudadesMapa > span.n3 { padding-left: 34px; }   /* su punto y, a 50 px, su nombre (como antes, sin punto) */
   .ciudadesMapa .iRama { flex: none; width: 10px; height: 10px; margin-right: -2px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
                          color: var(--texto3); transition: transform .15s; }
   .ciudadesMapa > span.abierta .iRama { transform: rotate(90deg); }
+  .ciudadesMapa .iRama.iPunto { fill: currentColor; stroke: none; }   /* en what y where, el punto de los que no tienen expansor, en el sitio de la flecha */
   .ciudadesMapa > span.abierta:not(.sel) { font-weight: 600; }
   .sinContadores .ciudadesMapa .num, .sinContadores .tira button .num { display: none; }
   /* cómo y quién: los tipos, en lista como dónde (la misma .ciudadesMapa); los de un grupo, debajo, a la altura del texto de los países; cada tipo, con su logo */
@@ -369,6 +365,7 @@
   .tira .grupo { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; min-width: 0; }
   #fBotones[data-tira="roles"], #rBotones { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px; }
   /* quién: los roles, pequeños, cada botón del ancho de su texto (2026-11-28, el usuario: "who botones fuente mas pequeña, botones mas pequeños") */
+  .sec[data-sec="como"] .secCuerpo { gap: 2px; }   /* en what, sus dos listas, una: community sin separar, a 2 px como sus líneas (2026-12-02, el usuario: «community sin separador», «no separes community ni crazy»; antes, a 8 px) */
   #cajaQuien .tira { display: flex; flex-wrap: wrap; gap: 3px; }
   #cajaQuien .tira button { flex: none; height: 18px; padding: 0 5px; gap: 3px; border-radius: 5px; font-size: 9.5px; letter-spacing: .02em; }
   #cajaQuien .tira button .num { font-size: 9.5px; }
@@ -439,7 +436,8 @@
   #total .filtroT { border-color: var(--acento); color: var(--acentoTexto); text-transform: none; }   /* el filtro de texto (ocho ✕), en el color de la marca */
 
   .listado { display: flex; flex-direction: column; gap: 8px; box-sizing: border-box; font-size: 15px; }
-  .listado.filas { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; gap: 0; }
+  .listado.filas { display: grid; grid-template-columns: auto auto auto minmax(0, 1fr) auto; gap: 0; }   /* tipo, fecha.CID, enlace, el nombre y la miniatura */
+  .listado.filas.sinTipo { grid-template-columns: auto auto minmax(0, 1fr) auto; }   /* sin logos de tipo: sin su columna */
   .listado .fila { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; column-gap: 14px; align-items: center; min-height: 36px; box-sizing: border-box;
                    padding: 3px 16px 3px 14px;   /* (2026-11-30, el usuario: "reduce el padding de las migas y listado": 3 px arriba y abajo y 36 de alto; antes, 5 y 42) */ border-bottom: 1px solid var(--linea); border-left: 2px solid transparent; cursor: pointer; }
   .listado .fila:last-child { border-bottom: 0; }
@@ -470,7 +468,8 @@
   .logoTipo { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; flex: none; width: 1.4em; height: 1.4em; margin-right: 8px;
               border: 1.5px solid currentColor; border-radius: 50%; font-family: var(--letra); font-size: .7em; font-weight: 700; font-style: normal; line-height: 1; vertical-align: .08em; }
   .logoTipo > span { text-box: trim-both cap alphabetic; }
-  .fila .fNombre .logoTipo { font-size: .72em; width: 1.75em; height: 1.75em; }
+  .fila .fTipo { display: flex; overflow: visible; }
+  .fila .fTipo .logoTipo { font-size: .72em; width: 1.75em; height: 1.75em; margin-right: 0; }
   .fila .logoTipo { color: var(--texto3); }
   .logoTipo.lM { background: var(--amarillo); border-color: var(--amarillo); color: var(--negro); }
   .logoTipo.lF { background: var(--rojo); border-color: var(--rojo); color: var(--blanco); }
@@ -556,6 +555,11 @@
   #ficha .cuerpo { flex-direction: column; }
   #ficha .cuerpo > img, #ficha .cuerpo > .sinfoto { width: min(calc(100% - 28px), calc(var(--maxFoto) * 2.8125)); }
   #ficha .cuerpo > .texto { align-self: stretch; }
+  /* y todo centrado: la foto, el texto y la línea de enlaces (2026-12-01, el usuario: "tg/ popup detalle contenido centrado"); el hueco del botón de
+     cerrar, a los dos lados (la foto, 56 px menos que el ancho; el texto, 28 px a cada lado) */
+  #ficha .cuerpo > img, #ficha .cuerpo > .sinfoto { align-self: center; width: min(calc(100% - 56px), calc(var(--maxFoto) * 2.8125)); }
+  #ficha .texto { padding: 0 28px; text-align: center; }
+  #ficha .cuerpo p.enlaces { justify-content: center; }
   #kkTexto { display: block; width: 100%; height: 190px; border: 0; }
   /* cerrar, copiar y descargar: botones de icono, arriba a la derecha */
   #dCerrar, #fCerrar, #aCerrar, #aBajar, #vCerrar, #pCerrar, #pBajar, #aCopiar, #pCopiar { position: absolute; top: 10px; right: 10px; z-index: 1; box-sizing: border-box; width: 30px; height: 30px;
@@ -647,9 +651,11 @@
     .vistas { position: sticky; top: calc(var(--altoBarra, 0px) + var(--hueco)); z-index: 4; }
     .vistas::before { content: ''; position: absolute; z-index: -1; inset: calc(-1px - var(--hueco)) -1px; background: var(--fondo); }
     .detalle { top: calc(var(--altoBarra, 0px) + 2 * var(--hueco) + var(--altoVistas, 0px)); }
-    /* la primera línea, 4 px más arriba, con su borde de arriba bajo el fondo del hueco: que no se vea el listado por sus esquinas redondeadas (2026-11-28,
-       el usuario: "queda 2 px detras de la cabecera del listado que se ven al hacer scroll sobre el listado, sube la cabecera 4px") */
-    #estado { top: calc(var(--altoBarra, 0px) + 2 * var(--hueco) + var(--altoVistas, 0px) - 4px); }
+    /* la primera línea, fija donde está, bajo el borde de su tarjeta (1 px): no se mueve al fijarse (2026-12-02, el usuario: «listado se mueve la cabecera
+       al hacer stiky que no se mueva»; antes, 4 px más arriba, el 2026-11-28: "sube la cabecera 4px", cuando el listado se veía por sus esquinas, ya
+       rellenas por #estado::before) */
+    #estado { top: calc(var(--altoBarra, 0px) + 2 * var(--hueco) + var(--altoVistas, 0px) + 1px);
+              box-shadow: 0 -1px 0 var(--linea); }   /* fija, el borde de arriba de la tarjeta se va con el scroll: el suyo, en su sitio, que tape esa rendija */
   }
   @media (max-width: 600px) {
     .fila .fTexto { flex-direction: column; align-items: stretch; gap: 0; }   /* la ciudad, bajo el título */
@@ -699,17 +705,15 @@
     </div>
    </section>
    <section class="sec" data-sec="como">
-    <button class="secCabeza" type="button" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="7.5" r="3.5"/><rect x="13.5" y="4" width="7" height="7" rx="1.5"/><path d="M7.5 13.5l4 6.5h-8z"/><path d="M14 17h6M17 14v6"/></svg><span class="secNom" data-tr="how">how</span><span class="secValor" id="vComo"></span><svg class="ico iFlecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+    <button class="secCabeza" type="button" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="7.5" r="3.5"/><rect x="13.5" y="4" width="7" height="7" rx="1.5"/><path d="M7.5 13.5l4 6.5h-8z"/><path d="M14 17h6M17 14v6"/></svg><span class="secNom" data-tr="what">what</span><span class="secValor" id="vComo"></span><svg class="ico iFlecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
     <div class="secCuerpo">
-     <!-- el tipo: el selector de tg (#selRol), oculto, lo guarda; a la vista, sus opciones en dos: aquí los eventos y las fuentes (en lista, como where), en who la community -->
+     <!-- el tipo: el selector de tg (#selRol), oculto, lo guarda; a la vista, sus opciones en dos listas (como where): los eventos y las fuentes y, debajo, la
+          community, con los roles de tanguer@ (2026-12-02, el usuario: «menu, how => what ; who dentro de what»; antes, la community en su sección, who) -->
      <select id="selRol" class="oculto" data-inicial="evs" aria-hidden="true" tabindex="-1"></select>
      <div id="tiposComo" class="ciudadesMapa"></div>
-    </div>
-   </section>
-   <section class="sec" data-sec="quien">
-    <button class="secCabeza" type="button" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.2-3.8 4-5.5 7.5-5.5s6.3 1.7 7.5 5.5"/></svg><span class="secNom" data-tr="who">who</span><span class="secValor" id="vQuien"></span><svg class="ico iFlecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-    <div class="secCuerpo" id="cajaQuien">
-     <div id="tiposQuien" class="ciudadesMapa"></div>
+     <div id="cajaQuien">
+      <div id="tiposQuien" class="ciudadesMapa"></div>
+     </div>
     </div>
    </section>
    <section class="sec" data-sec="cuando">
@@ -726,8 +730,8 @@
   </div>
   <div class="menuPie">
    <a id="info" href="#"><img src="img/koko.svg" alt="KoKo Tango"><span class="kkOver" aria-hidden="true">KK</span><span class="kkNom">KoKo Tango</span></a>
-   <!-- C, delante de la bandera (2026-11-28, el usuario: "el boton C poner delante de la bandera"; antes, en how) -->
-   <button id="bContador" class="bCuadro" type="button" aria-label="counters" aria-pressed="false">C</button><span class="selIdioma"><button id="bIdioma" type="button" aria-label="language" aria-haspopup="true" aria-expanded="false"></button><div id="menuIdioma" class="menuIdioma oculto" role="menu"></div></span>
+   <!-- sin el botón C (2026-12-02, el usuario: «elimina el boton C»): los contadores, siempre ocultos (#menu.sinContadores) -->
+   <span class="selIdioma"><button id="bIdioma" type="button" aria-label="language" aria-haspopup="true" aria-expanded="false"></button><div id="menuIdioma" class="menuIdioma oculto" role="menu"></div></span>
   </div>
  </nav>
  <div id="velo" class="velo"></div>
@@ -1828,20 +1832,18 @@ function filasFechas(lista, i, todas = repiteReg){
 // 2026-11-15: "rellenar el cuadrado con un solo color"; antes, un punto por tipo, dos como mucho): los días de su evento o todos los de su regular en los 12 meses.
 // El mes, en blanco si tiene eventos en los 12 meses (anyo: la lista sin el filtro de mes), en amarillo el elegido en la tira de meses; sin clic (el usuario:
 // "quita meses calendario clikcables"). Los días de cada evento, una vez (p.calDias)
-const CAL_TIPOS = ['F', 'M', 'S', 'P'];   // los tipos con fecha, por orden: el primero que tenga un día le da su color (festival > milonga > seminario > práctica); con puntos, su orden
-// cuadrados o puntos: un clic en el calendario los cambia (el usuario: "pon un conmutador para cambiar entre puntos y cuadrados", "activa el conmutador con un
-// click en el calendario"); se guarda en este navegador (localStorage, si se puede), como el idioma
-// tg2: sin clic (2026-11-28, el usuario: "cal no es clikable"): siempre cuadrados, la vista de tg por defecto (sin leer tg.calendario, la clave de tg)
-let calPuntos = false;
+const CAL_TIPOS = ['F', 'M', 'S', 'P'];   // los tipos con fecha, por orden: el que manda (festival > milonga > seminario > práctica), encima en el mapa de calor
+// tg2: sin clic (2026-11-28, el usuario: "cal no es clikable"); sin cuadrados ni puntos: el año y el mes, un mapa de calor (2026-12-02; antes, cuadrados con
+// una franja por tipo y, en tg, puntos con un clic)
 let calUltimo = null;   // con qué se pintó la última vez: para repintarlo al cambiar
-// qué sale en cada vista (2026-11-15, el usuario: "año: festival,seminarios ; mes : los 4 ; semana : lineas para festival y seminario y barras para milongas y
-// practicas"): año, festival y seminario (con puntos, una fila cada uno; un rato, tres con milonga/práctica); mes, los cuatro; semana, CAL_SEMANA
-const CAL_FILAS = [['F'], ['M'], ['P'], ['S']];   // año, con puntos: una fila por cada tipo que sale, como el mes (2026-11-17, el usuario: "cal show all selected by year, by moth, by week"; antes, solo festival y seminario: "cal year solo dos lineas fest y semi"); a la medida (--nAnyo)
-// un mes solo o la semana: cuatro filas, una por tipo (2026-11-15, el usuario: "por mes o semana 4 lineas festival,milonga,practica,seminar")
-const CAL_FILAS4 = [['F'], ['M'], ['P'], ['S']];
-// la vista sólida (cuadrados): solo los eventos, festival > seminario (2026-11-15, el usuario: "vista solida del calendario, solo eventos>seminarios"; antes, también
-// milonga y práctica): un día con solo milongas o prácticas, sin rellenar (se ven con puntos)
-const CAL_SOLIDO = CAL_TIPOS;   // el año con cuadrados: los cuatro, como el mes, festival > milonga > seminario > práctica ("cal show all selected by year"; antes, festival > seminario)
+// el mapa de calor del año y del mes, como la semana (2026-12-02, el usuario: "para calc las vistas year,moth,week con mapa de calor como week , ocupan el 100%
+// de la altura de la barra para year"): en la semana, cada barra de horas al 75 % y, donde coinciden, más intensas; en el año y el mes, cada día, todo su
+// alto, una capa por tipo, más intensa cuantas más fichas de ese tipo tiene ese día: de CALOR_MIN (una) a 1 (las del día que más tiene en la vista), en
+// escala logarítmica (en una ciudad, 1 a 3 milongas por noche; en el mundo, cientos). La ficha abierta, entera. Sin favoritos (2026-12-02, el usuario:
+// «mapa de calor sin favoritos»; antes, en el tono brillante de su tipo y enteros). El año, barras sólidas: todas a CALOR_ANYO, sin intensidad (2026-12-02,
+// el usuario: «mapa de calor year barras solidas transparencia 25%»)
+const CALOR_MIN = .3, CALOR_ANYO = .75;
+const calor = (n, max) => max > 1 ? CALOR_MIN + (1 - CALOR_MIN) * Math.log1p(n) / Math.log1p(max) : 1;
 // la vista del calendario, la de la cuarta línea (2026-11-16, el usuario: "ya no necesitamos los sel del calendario year/moth/week se selecciona en la cuarta
 // linea"; un rato, un selector encima del calendario, show year month week): YEAR, el año o, con un mes elegido, ese mes; WEEK, la semana (hoy y los 6 que siguen)
 const CAL_DESDE = new Date(HOY.getFullYear(), HOY.getMonth(), 1), CAL_HASTA = new Date(HOY.getFullYear(), HOY.getMonth() + 12, 1);
@@ -1888,9 +1890,8 @@ function pintaCalendario(lineas, visible, soloDias, anyo, semana, favs = []){   
   $('bAgenda3').setAttribute('aria-label', tr('see by month'));
   $('bAgendas').classList.toggle('oculto', !conSee && !conPais);
   if (!ver){ $('calBarra').prepend($('bCal')); $('calNota').classList.add('oculto'); return; }   // (oculto, el ocultador vuelve a la línea de encima: ▼ calendar)
-  div.classList.toggle('puntos', calPuntos);
   const vista = semana ? 'semana' : fechaSel >= 2 && fechaSel < 2 + DOCE.length ? 'mes' : 'anyo';   // la de la cuarta línea
-  // crazy mode con el año: una nota encima, las regulares no salen en el año (solo festival y seminario: CAL_FILAS, CAL_SOLIDO) (2026-11-16, el usuario:
+  // crazy mode con el año: una nota encima, las regulares no salen en el año (solo festival y seminario) (2026-11-16, el usuario:
   // "crazy+year porner nota: no show in year regulars")
   $('calNota').textContent = tr('note: Crazy Mode is no showing regulars in year');   // (el texto del usuario: "note: Crazy Mode is no showing regulars in year"; antes, "note: cazy mode no show in year the regulars")
   $('calNota').classList.add('oculto');   // ya no: el año también muestra las regulares (2026-11-17, "cal show all selected by year, by moth, by week")
@@ -1901,14 +1902,7 @@ function pintaCalendario(lineas, visible, soloDias, anyo, semana, favs = []){   
   // en su sitio, en gris y luego vacíos); en el móvil, no
   $('bAgenda').textContent = tr('see by venue');
   $('bAgenda2').textContent = tr('see by time');   // y solo con una ciudad elegida (o un lugar del mapa; 2026-11-15, el usuario: "see solo cuando tengamos una ciudad seleccionada")
-  const marcas = new Map(), conEventos = new Set();   // clave -> Set de letras; las filas (meses) con algo en el año
-  // con puntos, los días de un festival o un seminario de varios días: una línea del grosor del punto, de su primer día al último (el usuario: «si es un
-  // festival de varios dias dibujar una linea del grosor del punto en el calendario», «pon lineas tb para los seminarios»); letra + clave -> {ini, fin}: si
-  // ahí empieza o acaba alguno
-  const CON_LINEA = ['F', 'S'];   // (y cualquier evento no regular de varios días: su barra, de su primer día al último; 2026-11-16, "cal si es evento no regular poner barras")
-  const tramos = new Map(), tramo = k => tramos.get(k) || tramos.set(k, {ini: false, fin: false, medio: false}).get(k);
-  // los favoritos (con events, festival y favorite): clave -> sus tipos ese día, en el tono brillante de su tipo (2026-11-30, el usuario: "tg/ quita las estrellas del cal , usa colores mas brillantes para los favoritos")
-  const favPs = new Set(favs.map(f => f.p)), favDias = new Map(), esFav = (k, l) => !!(favDias.get(k) && favDias.get(k).has(l));
+  const cuenta = new Map(), conEventos = new Set();   // clave -> {letra: cuántas fichas de ese tipo ese día} (el mapa de calor); las filas (meses) con algo en el año
   const regularesVistas = new Set(), eventosVistos = new Set();   // (cada regular, una vez; con events, cada evento no regular, que viene en una línea por día, también)
   const vale = k => !soloDias || soloDias.includes(new Date(CAL_DESDE.getFullYear(), CAL_DESDE.getMonth() + Math.floor(k / 32), k % 32).getDay());
   for (const {p, dia} of lineas){   // las líneas del listado, todas (o las caras de la parrilla): el calendario lo refleja (2026-11-15, el usuario: "calendario refleja el listado", "debe cargar el listado completo")
@@ -1932,38 +1926,29 @@ function pintaCalendario(lineas, visible, soloDias, anyo, semana, favs = []){   
       ks = ocurrencias(p).filter(d => d < CAL_HASTA).map(calClave).filter(vale);
     }
     for (const k of ks){
-      if (!marcas.has(k)) marcas.set(k, new Set());
-      marcas.get(k).add(l);
-      if (favPs.has(p)) (favDias.get(k) || favDias.set(k, new Set()).get(k)).add(l);
+      const c = cuenta.get(k) || cuenta.set(k, {}).get(k);
+      c[l] = (c[l] || 0) + 1;
     }
-    if ((CON_LINEA.includes(l) || (leeEvt(p.fechaOrig) || {}).ini) && ks.length > 1) ks.forEach((k, i) => { const t = tramo(l + k); if (i == 0) t.ini = true; else if (i == ks.length - 1) t.fin = true; else t.medio = true; });
   }
   for (const p of anyo){
     if (CAL_TIPOS.includes(letraTipo(p))) for (const k of diasCalendario(p)) if (vale(k)) conEventos.add(Math.floor(k / 32));
   }
-  // la celda del día k (clave: fila * 32 + día): cuadrados, rellena del color del que manda; puntos, cada tercio el de su tipo (un mes o la semana, cada cuarto)
-  const cuatro = vista != 'anyo';
-  let filasCelda = cuatro ? CAL_FILAS4 : CAL_FILAS;   // (el mes: solo las de los tipos que salen en él)
-  const pintaDia = (td, k) => {
-    const ls = marcas.get(k);
-    if (!ls) return;
-    // cuadrados, con un solo tipo en el calendario: la celda entera de su color; con varios (events: festival y seminar; crazy mode: los cuatro), una franja por
-    // tipo, cada uno en su fila, como los puntos (2026-11-18, el usuario: "sel evetns en cal debe mostrar una linea para cada : festival, seminar", "los events
-    // son una linea por cada color", "en crazy mode tambien"; antes, la celda entera del que mandaba: festival > milonga > seminario > práctica)
-    if (!calPuntos && filasCelda.length < 2){ const l = (cuatro ? CAL_TIPOS : CAL_SOLIDO).find(x => ls.has(x)); if (l) td.classList.add('lleno', 'l' + l, ...(esFav(k, l) ? ['fav'] : [])); return; }
-    const caja = td.appendChild(document.createElement('span'));
-    caja.className = 'cal';
-    // puntos: cada tercio de la celda, el suyo (2026-11-15, el usuario: "calendario, primera fila solo festival, segunda fila solo seminario, tercera fila
-    // milonga/practica"; antes, una pila por prioridad): arriba el festival, en medio el seminario, abajo la milonga o, sin ella, la práctica (CAL_FILAS)
-    filasCelda.forEach((tipos, n) => {
-      const l = tipos.find(x => ls.has(x));
-      if (!l) return;
-      const i = caja.appendChild(document.createElement('i'));
-      i.className = 'l' + l + (esFav(k, l) ? ' fav' : '');
-      i.style.gridRow = n + 1;
-      if (!calPuntos) return i.classList.add('franja');   // (cuadrados: su franja, de todo el ancho)
-      const t = tramos.get(l + k);   // un festival o un seminario de varios días: su trozo de línea (redondeada al empezar y al acabar)
-      if (t) i.classList.add('tramo', ...(t.ini && !t.medio && !t.fin ? ['ini'] : []), ...(t.fin && !t.medio && !t.ini ? ['fin'] : []));
+  // la celda del día k (clave: fila * 32 + día), su mapa de calor: cada tipo de la vista en su columna, como las barras de la semana (la milonga a la
+  // izquierda, la práctica a la derecha; CAL_TIPOS), todas de todo el alto de la celda, con la intensidad de cuántas fichas de ese tipo tiene ese día frente
+  // al día que más tiene en la vista (maxCalor, de los días que se pintan: el año o el mes). Antes, 2026-11-18: una franja por tipo, una encima de otra
+  // («sel evetns en cal debe mostrar una linea para cada : festival, seminar»); con un tipo, la celda entera de su color
+  const maxCalor = {}, tiposVista = [];
+  const pintaCalor = (td, k) => {
+    const c = cuenta.get(k);
+    if (!c) return;
+    tiposVista.forEach((l, n) => {
+      if (!c[l]) return;
+      const i = td.appendChild(document.createElement('i'));
+      i.className = 'calor l' + l;
+      i.style.setProperty('--calor', (vista == 'anyo' ? CALOR_ANYO : calor(c[l], maxCalor[l])).toFixed(2));
+      // una franja por tipo, una encima de otra, de lado a lado del día: en el año, los días seguidos, una barra continua (2026-12-02, el usuario: «cal year
+      // barra continua»; con una columna por tipo, rayas); el mes, igual (2026-12-02, el usuario: «calc month view barras horizontales»; antes, columnas)
+      Object.assign(i.style, {top: 100 * n / tiposVista.length + '%', bottom: 'auto', height: 100 / tiposVista.length + '%', left: '0', width: '100%'});
     });
   };
   const mesSel = fechaSel >= 2 && fechaSel < 2 + DOCE.length ? fechaSel - 2 : -1;   // FECHAS: el año, one year, los 12 meses (DOCE) y el año siguiente
@@ -1980,79 +1965,105 @@ function pintaCalendario(lineas, visible, soloDias, anyo, semana, favs = []){   
   // con la tira de días (WEEK o un día), solo la semana de la vista: hoy y los 6 que siguen (DIAS_VISTA), en una fila como la de un mes solo (el usuario:
   // "si tenemos filtro week, calendario solo muestra esa week"); su nombre, WEEK
   div.classList.toggle('semana', vista == 'semana');
+  div.style.height = '';   // (el año y el mes, el del CSS; la semana, el que le queda: abajo)
   if (vista == 'semana'){
     div.classList.remove('unMes');
-    // las horas de cada línea en su día: [desde, hasta] en horas; lo que pasa de medianoche, 25, 26...; sin hora de acabar, 4 horas; sin hora, el día entero
-    const ALTO = CAL_ALTO_HORAS, horas = new Map();   // (las horas, 60 px, debajo de las líneas)
-    let h0 = 24, h1 = 0;
+    // la semana, un mapa de calor como el año y el mes (2026-12-02, el usuario: «haz mapa de calor en las tres»; antes, una barra por ficha, al 25 %, y
+    // antes al 75 %): arriba, festival y seminario, una línea cada uno en sus días, más intensa cuantos más ese día; debajo, las horas por medias horas
+    // (MEDIAS), cada tipo (milonga, práctica) en su columna, como en el año y el mes, más intensa cuantas más fichas a esa hora (calor, frente a la media
+    // hora con más de la semana). Sin horas (solo festival y seminario), sus columnas de todo el alto, como un día del año. Lo que pasa de medianoche,
+    // 25, 26...; sin hora de acabar, 4 horas; sin hora, el día entero
+    const MEDIAS = 2;   // tramos por hora
     const enSemana = new Set([...Array(DIAS_VISTA).keys()].map(k => calClave(new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate() + k))));
-    // festivales y seminarios: una línea arriba, en sus días; milongas y prácticas: sus horas (sin hora, como una milonga especial con fecha: el día entero)
-    const conLinea = {F: new Set(), S: new Set()}, todoElDia = new Map();
+    const conLinea = {F: new Map(), S: new Map()}, horasDe = [], sinHora = [];   // festival y seminario: día -> cuántos; [día, tipo, desde, hasta]
+    let h0 = 24, h1 = 0;
     for (const {p, dia} of lineas){
       const l = letraTipo(p);
       if (!CAL_TIPOS.includes(l)) continue;
-      if (conLinea[l]){ for (const k of diasLinea(p, dia)) if (enSemana.has(k)) conLinea[l].add(k); continue; }
-      if (!dia){ for (const k of diasLinea(p, null)) if (enSemana.has(k)){ if (!todoElDia.has(k)) todoElDia.set(k, new Set()); todoElDia.get(k).add(l); } continue; }
-      const m = ((leeReg(p.fechaOrig) || {}).hora || '').match(/^(\d\d)(\d\d)(?:-(\d\d)(\d\d))?$/);
+      if (conLinea[l]){ for (const k of diasLinea(p, dia)) if (enSemana.has(k)) conLinea[l].set(k, (conLinea[l].get(k) || 0) + 1); continue; }
+      if (!dia){ for (const k of diasLinea(p, null)) if (enSemana.has(k)) sinHora.push([k, l]); continue; }
       if (!enSemana.has(calClave(dia))) continue;
-      if (!m){ const k = calClave(dia); if (!todoElDia.has(k)) todoElDia.set(k, new Set()); todoElDia.get(k).add(l); continue; }   // sin hora: el día entero (2026-11-15, el usuario: "sino tenemos horarios ocupa el dia completo"; antes, sin barra)
+      const m = ((leeReg(p.fechaOrig) || {}).hora || '').match(/^(\d\d)(\d\d)(?:-(\d\d)(\d\d))?$/);
+      if (!m){ sinHora.push([calClave(dia), l]); continue; }   // sin hora: el día entero (2026-11-15, el usuario: "sino tenemos horarios ocupa el dia completo")
       const a = +m[1] + m[2] / 60;
       let b = m[3] ? +m[3] + m[4] / 60 : a + 4;
-      if (b <= a) b += 24;   // pasa de medianoche: 25, 26, 27... (2026-11-15, el usuario: "si el evento es mas de las 24 usar 25,26,27.."; un rato, hasta las 24 de su día)
-      const k = calClave(dia);
-      if (!horas.has(k)) horas.set(k, []);
-      horas.get(k).push([a, b, letraTipo(p), favPs.has(p)]);
+      if (b <= a) b += 24;   // pasa de medianoche: 25, 26, 27... (2026-11-15, el usuario: "si el evento es mas de las 24 usar 25,26,27..")
+      horasDe.push([calClave(dia), l, a, b]);
       h0 = Math.min(h0, a); h1 = Math.max(h1, b);
     }
-    // lo que se muestra, y nada más (2026-11-15, el usuario: "en week adaptar a los que muestras, solo fest una linea por ejemplo"): arriba, una línea por cada tipo
-    // que sale (festival, seminario; 1 + 4 px cada una); las horas, solo si hay milongas o prácticas, 2 px por debajo de las líneas; la celda, de ese alto
-    const tiposLinea = ['F', 'S'].filter(l => conLinea[l].size), hayBarras = horas.size > 0 || todoElDia.size > 0;
-    const BANDA = tiposLinea.length ? 1 + 7 * tiposLinea.length : 0, ARRIBA = BANDA && hayBarras ? BANDA + 2 : BANDA;   // (cada línea, 6 px y 1 de hueco: una, 8 px; dos, 15)
-    const ALTO_CELDA = (hayBarras ? ARRIBA + ALTO : BANDA) || 10;   // (sin nada, una fila de 10 px, vacía)
     if (h0 >= h1){ h0 = 0; h1 = 24; }   // sin horas: el día entero
     // de la hora más temprana a la más tardía de la semana, en tramos de 4 horas enteros, con una raya cada 4 horas (2026-11-15, el usuario: "para barras si usas
-    // lineas divisorias cada 4 horas dibuja completa la linea de 4 horas"; antes, en horas enteras y con rayas a las 12, las 18 y las 24)
+    // lineas divisorias cada 4 horas dibuja completa la linea de 4 horas")
     h0 = Math.floor(h0 / 4) * 4; h1 = Math.ceil(h1 / 4) * 4;
+    for (const [k, l] of sinHora) horasDe.push([k, l, h0, h1]);
+    const cuentaH = new Map(), maxH = {}, maxL = {};   // día -> tipo -> media hora -> cuántas; la media hora con más de cada tipo; el día con más festivales, seminarios
+    for (const [k, l, a, b] of horasDe){
+      const c = cuentaH.get(k) || cuentaH.set(k, {}).get(k), t = c[l] || (c[l] = new Map());
+      for (let x = Math.floor(a * MEDIAS); x < Math.ceil(b * MEDIAS); x++){
+        t.set(x, (t.get(x) || 0) + 1);
+        maxH[l] = Math.max(maxH[l] || 0, t.get(x));
+      }
+    }
+    for (const l in conLinea) for (const n of conLinea[l].values()) maxL[l] = Math.max(maxL[l] || 0, n);
+    // lo que se muestra, y nada más (2026-11-15, el usuario: "en week adaptar a los que muestras, solo fest una linea por ejemplo"): arriba, una línea por cada tipo
+    // que sale (festival, seminario; 6 px y 1 de hueco), si hay horas; las horas, 2 px por debajo de las líneas
+    const tiposLinea = ['F', 'S'].filter(l => conLinea[l].size), tiposHora = CAL_TIPOS.filter(l => maxH[l]), hayBarras = tiposHora.length > 0;
+    const BANDA = hayBarras && tiposLinea.length ? 1 + 7 * tiposLinea.length : 0, ARRIBA = BANDA ? BANDA + 2 : 0;
+    // todo el alto del panel, como el año y el mes (2026-12-02, el usuario: «calc ocupa el alto del panel para cada vista»; antes, 43 px de horas): el del
+    // calendario (CAL_ALTO) sin los see by de abajo (su alto y el hueco), la leyenda (16 px) y lo que separa las filas (3 x 3 px)
+    const bA = $('bAgendas'), libre = CAL_ALTO - (bA.classList.contains('oculto') ? 0 : bA.offsetHeight + (parseFloat(getComputedStyle(div.parentElement).rowGap) || 0));
+    const ALTO_CELDA = Math.max(20, libre - 16 - 9), ALTO = ALTO_CELDA - ARRIBA;
+    div.style.height = libre + 'px';   // (justo: lo que sobre del redondeo de la tabla, su último hueco, se recorta, como en el año)
     const PX = h1 > h0 ? ALTO / (h1 - h0) : 0, y = h => ARRIBA + Math.round((h - h0) * PX);   // (debajo de las líneas)
-    const mitad = Math.max(1, Math.floor((Math.floor(($('calendario').clientWidth - CAL_TH) / DIAS_VISTA) - 8) / 2));   // el ancho de cada barra: la mitad de la columna (ajustaCalendario), sin sus márgenes
+    // las columnas de cada día (la de cada tipo de las horas; sin horas, la de festival y la de seminario): 3 px de margen y 2 entre ellas
+    const columnas = hayBarras ? tiposHora : tiposLinea, anchoDia = Math.floor(($('calendario').clientWidth - CAL_TH) / DIAS_VISTA);
+    const anchoCol = Math.max(1, Math.floor((anchoDia - 6 - 2 * (columnas.length - 1)) / Math.max(1, columnas.length)));
     const tr_ = tabla.insertRow(), th = document.createElement('th');
     th.className = 'conEventos elegido';
     const etiqueta = (clase, texto, top) => { const s = th.appendChild(document.createElement('span')); s.className = clase; s.textContent = texto; if (top !== undefined) s.style.top = top + 'px'; };
     th.style.height = ALTO_CELDA + 'px';
-    // las horas de la escala, 12:00 (2026-11-16, el usuario: "las horas en el cal poner 12:00 , creo que sale 32 ?"; antes, 12 y 32): lo que pasa de medianoche,
-    // con la hora del día siguiente (32, las 08:00; la escala va de 4 en 4 horas y la Late-night Milonga de Seoul acaba a las 04:30)
-    const hhmm = h => String(h % 24).padStart(2, '0') + ':00';
-    if (PX && hayBarras){ etiqueta('h', hhmm(h0), ARRIBA); etiqueta('h', hhmm(h1), ARRIBA + ALTO - 8); }   // (sin WEEK: lo dice la leyenda; el usuario, "para week no necesitamos etiqueta week usamos la leyenda")
+    // las horas de la escala, 12:00 (2026-11-16, el usuario: "las horas en el cal poner 12:00 , creo que sale 32 ?"): lo que pasa de medianoche, con la hora del
+    // día siguiente; una cada 4 horas, ahora que hay alto (antes, solo la primera y la última)
+    // HH, sin «:00» (2026-12-02, el usuario: «cal week queda mas claro horas como HH»; antes, 12:00)
+    const hh = h => String(h % 24).padStart(2, '0');
+    if (PX && hayBarras) for (let g = h0; g <= h1; g += 4) etiqueta('h', hh(g), Math.min(y(g), ARRIBA + ALTO - 8));
     tr_.appendChild(th);
     for (let k = 0; k < DIAS_VISTA; k++){
-      const d = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate() + k), td = tr_.insertCell();
-      td.className = 'd';   // todos en el mismo gris (2026-11-30, el usuario: "quita el fondo gris oscuro deja el gris claro"); antes, el fin de semana en el otro gris (hoy, sin resaltar: 2026-11-15, el usuario: "no resaltes hoy en cal")
-      td.dataset.k = calClave(d);   // su clave, para iluminarlo (iluminaCal)
+      const d = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate() + k), td = tr_.insertCell(), kk = calClave(d);
+      td.className = 'd';   // todos en el mismo gris (2026-11-30, el usuario: "quita el fondo gris oscuro deja el gris claro"; hoy, sin resaltar: "no resaltes hoy en cal")
+      td.dataset.k = kk;   // su clave, para iluminarlo (iluminaCal)
       td.style.height = ALTO_CELDA + 'px';
       const fondo = (top, alto) => { const i = td.appendChild(document.createElement('i')); i.className = 'fondo'; i.style.top = top + 'px'; i.style.height = alto + 'px'; };   // detrás
-      if (BANDA || !hayBarras) fondo(0, BANDA || ALTO_CELDA);   // el de las líneas (sin nada, el de la fila vacía)
-      if (hayBarras) fondo(ARRIBA, ALTO);   // el de las horas
-      for (let g = h0 + 4; g < h1; g += 4) if (hayBarras && PX){ const s = td.appendChild(document.createElement('i')); s.className = 'guia'; s.style.top = y(g) + 'px'; }
-      for (const l of ['F', 'S']){   // la línea de festival y la de seminario: seguida si el día de antes o el de después también lo tiene
-        const kk = calClave(d), s = conLinea[l];
-        if (!s.has(kk)) continue;
-        const i = td.appendChild(document.createElement('i')), prev = k > 0 && s.has(calClave(new Date(d.getFullYear(), d.getMonth(), d.getDate() - 1))),
-              next = k < DIAS_VISTA - 1 && s.has(calClave(new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1)));
-        i.className = 'linea l' + l + (prev ? '' : ' ini') + (next ? '' : ' fin') + (esFav(kk, l) ? ' fav' : '');
-        i.style.top = 1 + 7 * tiposLinea.indexOf(l) + 'px';   // la primera línea arriba; la otra, debajo
-      }
-      for (const l of todoElDia.get(calClave(d)) || []) (horas.get(calClave(d)) || horas.set(calClave(d), []).get(calClave(d))).unshift([h0, h1, l, esFav(calClave(d), l)]);
-      const unaSola = new Set((horas.get(calClave(d)) || []).map(x => x[2])).size < 2;   // solo milongas o solo prácticas: su barra, del ancho de las dos (el usuario: "si solo una barra ocupa el espacio de las dos")
-      for (const [a, b, l, fav] of horas.get(calClave(d)) || []){
-        const y0 = y(a), y1 = y(b);
-        if (y1 <= y0) continue;
+      if (BANDA) fondo(0, BANDA);   // el de las líneas
+      fondo(ARRIBA, ALTO_CELDA - ARRIBA);   // el de las horas (sin horas, el de todo el día)
+      if (hayBarras && PX) for (let g = h0 + 4; g < h1; g += 4){ const s = td.appendChild(document.createElement('i')); s.className = 'guia'; s.style.top = y(g) + 'px'; }
+      const marca = (clase, l, n, max, estilo) => {
         const i = td.appendChild(document.createElement('i'));
-        i.className = 'hora l' + l + (fav ? ' fav' : '');
-        i.style.left = (l == 'P' && !unaSola ? 3 + mitad + 2 : 3) + 'px';   // milongas a la izquierda, prácticas a la derecha
-        i.style.width = (unaSola ? 2 * mitad + 2 : mitad) + 'px';
-        i.style.top = y0 + 'px';
-        i.style.height = y1 - y0 + 'px';
+        i.className = clase + ' l' + l;
+        i.style.setProperty('--calor', calor(n, max).toFixed(2));
+        Object.assign(i.style, estilo);
+      };
+      for (const l of tiposLinea){   // festival y seminario: con horas, su línea arriba (seguida si el día de antes o el de después también); sin horas, su columna
+        const n = conLinea[l].get(kk);
+        if (!n) continue;
+        if (!hayBarras){ const c = columnas.indexOf(l); marca('hora', l, n, maxL[l], {top: '0px', height: ALTO_CELDA + 'px', left: 3 + c * (anchoCol + 2) + 'px', width: anchoCol + 'px'}); continue; }
+        const prev = k > 0 && conLinea[l].has(calClave(new Date(d.getFullYear(), d.getMonth(), d.getDate() - 1))),
+              next = k < DIAS_VISTA - 1 && conLinea[l].has(calClave(new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1)));
+        marca('linea' + (prev ? '' : ' ini') + (next ? '' : ' fin'), l, n, maxL[l], {top: 1 + 7 * tiposLinea.indexOf(l) + 'px'});
       }
+      // las horas: cada tipo en su columna; las medias horas seguidas con las mismas fichas, una sola marca
+      tiposHora.forEach((l, c) => {
+        const t = (cuentaH.get(kk) || {})[l];
+        if (!t) return;
+        const xs = [...t.keys()].sort((u, v) => u - v);
+        for (let i = 0; i < xs.length;){
+          let j = i;
+          while (j + 1 < xs.length && xs[j + 1] == xs[j] + 1 && t.get(xs[j + 1]) == t.get(xs[i])) j++;
+          const y0 = y(xs[i] / MEDIAS), y1 = y((xs[j] + 1) / MEDIAS);
+          if (y1 > y0) marca('hora', l, t.get(xs[i]), maxH[l], {top: y0 + 'px', height: y1 - y0 + 'px', left: 3 + c * (anchoCol + 2) + 'px', width: anchoCol + 'px'});
+          i = j + 1;
+        }
+      });
     }
     // arriba, la leyenda de los días, como en la cuarta línea (SUN, MON...; 2026-11-15, el usuario: "leyenda cal week dia"; hoy, sin resaltar)
     const leyenda = leyendaArriba(tabla);
@@ -2060,41 +2071,52 @@ function pintaCalendario(lineas, visible, soloDias, anyo, semana, favs = []){   
       const d = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate() + k), td = leyenda.insertCell();
       td.textContent = tr(DIAS_SEM[d.getDay()]);
     }
-    ajustaCalendario(tabla, DIAS_VISTA, 4);
+    ajustaCalendario(tabla, DIAS_VISTA);
     div.replaceChildren(tabla);
     return iluminaCal();
   }
-  // con un mes elegido en la tira, solo ese mes, en una fila del triple de alto (el usuario: «cuando filtro por mes al calendario que solo muestre ese
-  // mes el triple de alto»); sus columnas, las suyas
+  // el año (los 12 meses, uno por fila, sus días alineados por día de la semana) o, con un mes elegido en la tira, ese mes
   const unMes = vista == 'mes', filas = unMes ? [Math.max(0, mesSel)] : [...Array(12).keys()];
-  // el mes, a la medida de lo que muestra, como la semana (2026-11-15, el usuario: "si solo un tipo altura moth y week es la misma"): una fila de 6 px (y 1 de hueco)
-  // por cada tipo que sale en él, en el orden de CAL_FILAS4; la celda, 1 + 7 por fila (un tipo, 8 px, como la línea de la semana; los cuatro, 29)
-  if (unMes){
-    const hay = new Set(), m = filas[0];
-    for (let dia = 1; dia <= 31; dia++) for (const l of marcas.get(m * 32 + dia) || []) hay.add(l);
-    if (!calPuntos) for (const l of [...hay]) if (!CAL_TIPOS.includes(l)) hay.delete(l);
-    filasCelda = CAL_FILAS4.filter(tipos => tipos.some(x => hay.has(x)));
-    tabla.style.setProperty('--nfilas', Math.max(1, filasCelda.length));
-  }   // mes: el elegido en la tira o, sin él, el de hoy
   div.classList.toggle('unMes', unMes);
-  // con un mes, todos sus días, del 1 al último, a todo el ancho; los que ya pasaron, vacíos (2026-11-16, el usuario: "cal por mes el mes ocupa del 100% del
-  // espacio", "cal selccionado mes , el mes ocupa el 100% , representa todos los dias, pero si el dia paso queda vacio"; un rato, solo de hoy al último; antes,
-  // alineados por día de la semana como el año, con el hueco de antes del 1)
-  const diaDe = (m, c) => unMes ? c + 1 : c - meses[m].hueco + 1;   // el día del mes de la columna c
-  const cols = unMes ? meses[filas[0]].ult : Math.max(...filas.map(m => meses[m].hueco + meses[m].ult));
-  // el año, a la medida: solo las filas de los tipos que salen en él, repartiéndose los 12 px de la celda (2026-11-15, el usuario: "para year si solo hay un tipo
-  // ocupa el 100% de la altura de la barra"): un tipo, 12 px; dos, 6; tres, 4; cuatro, 3. Un punto más alto que la columna, una píldora de su ancho
-  let tamPunto = unMes ? 6 : 3;
-  if (!unMes){
-    const hay = new Set();
-    for (const ls of marcas.values()) for (const l of ls) hay.add(l);
-    filasCelda = CAL_FILAS.filter(tipos => tipos.some(x => hay.has(x)));
-    const n = Math.max(1, filasCelda.length), alto = Math.floor(CAL_ALTO_ANYO / n), colW = Math.max(1, Math.floor(($('calendario').clientWidth - CAL_TH) / cols));
-    tamPunto = Math.min(alto, Math.max(2, colW - 2));
-    tabla.style.setProperty('--nAnyo', n);
-    tabla.style.setProperty('--hAnyo', alto + 'px');
-    tabla.style.setProperty('--wAnyo', tamPunto + 'px');
+  // la escala del calor, la de los días que se pintan (los de esas filas, de hoy en adelante): cada tipo, frente a su día con más fichas
+  const fechaClave = k => new Date(CAL_DESDE.getFullYear(), CAL_DESDE.getMonth() + Math.floor(k / 32), k % 32);
+  for (const [k, c] of cuenta) if (filas.includes(Math.floor(k / 32)) && fechaClave(k) >= hoy) for (const l in c) maxCalor[l] = Math.max(maxCalor[l] || 0, c[l]);
+  tiposVista.push(...CAL_TIPOS.filter(l => maxCalor[l]));   // (los tipos que salen en la vista: una columna cada uno en cada día)
+  if (unMes){
+    // el mes, la tabla clásica de un calendario (2026-12-02, el usuario: "para month representamos el mes como la tabla clasica del calendario"): de lunes a
+    // domingo, una fila por semana, cada día con su número y su mapa de calor; los que ya pasaron, con su número y sin color; los de fuera del mes, en blanco.
+    // De la altura del año (201 px, la del mapa). Antes, el mes en una fila, todos sus días a lo ancho (2026-11-16, "cal por mes el mes ocupa del 100% del espacio")
+    const m = filas[0], {primero, hueco, ult} = meses[m], semanas = Math.ceil((hueco + ult) / 7);
+    tabla.style.setProperty('--semanas', semanas);
+    for (let s = 0; s < semanas; s++){
+      const tr_ = tabla.insertRow(), th = document.createElement('th');
+      if (s == 0){   // el nombre del mes, en su primera semana
+        th.textContent = tr(MESES[primero.getMonth()]);
+        th.classList.toggle('conEventos', conEventos.has(m));
+        th.classList.toggle('elegido', m == mesSel);
+      }
+      tr_.appendChild(th);
+      for (let c = 0; c < 7; c++){
+        const td = tr_.insertCell(), dia = s * 7 + c - hueco + 1;
+        if (dia < 1 || dia > ult) continue;
+        td.appendChild(document.createElement('span')).className = 'num';
+        td.lastChild.textContent = dia;
+        if (new Date(primero.getFullYear(), primero.getMonth(), dia) < hoy){ td.className = 'pasado'; continue; }
+        td.className = 'd';
+        td.dataset.k = m * 32 + dia;   // su clave (calClave), para iluminarlo (iluminaCal)
+        pintaCalor(td, m * 32 + dia);
+      }
+    }
+    const leyenda = leyendaArriba(tabla);   // arriba, los días de la semana, de lunes a domingo
+    for (let c = 0; c < 7; c++) leyenda.insertCell().textContent = tr(DIAS_SEM[(c + 1) % 7]);
+    ajustaCalendario(tabla, 7, 3);
+    div.replaceChildren(tabla);
+    return iluminaCal();
   }
+  // el año: cada mes en su fila, los días alineados por día de la semana (la columna 0, un lunes); las columnas, las que piden estos 12 meses (su hueco + sus
+  // días; 37 como mucho), no 49: con 49, las 12 últimas quedaban siempre vacías y el calendario no llenaba el panel (2026-11-15, el usuario: "calendario no
+  // ocupa el 100% del panel izquierdo"). Cada día, su mapa de calor, de todo el alto de su fila (2026-12-02, "ocupan el 100% de la altura de la barra para year")
+  const cols = Math.max(...filas.map(m => meses[m].hueco + meses[m].ult));
   for (const m of filas){
     const {primero, hueco, ult} = meses[m];
     const tr_ = tabla.insertRow(), th = document.createElement('th');
@@ -2104,30 +2126,24 @@ function pintaCalendario(lineas, visible, soloDias, anyo, semana, favs = []){   
     // (sin clic: el filtro de meses es la tira; 2026-11-15, el usuario: "quita meses calendario clikcables")
     tr_.appendChild(th);
     for (let c = 0; c < cols; c++){
-      const td = tr_.insertCell(), dia = diaDe(m, c);
+      const td = tr_.insertCell(), dia = c - hueco + 1;
       if (dia < 1 || dia > ult) continue;
       const d = new Date(primero.getFullYear(), primero.getMonth(), dia);
       if (d < hoy) continue;   // los días de antes de hoy, sin celda (2026-11-15, el usuario: "no muestres los dias anteriores a hoy en el calendario")
       td.className = 'd';   // todos en el mismo gris (2026-11-30, el usuario: "quita el fondo gris oscuro deja el gris claro"); antes, las semanas, de lunes a domingo, en grises alternos (hoy, sin resaltar: "no resaltes hoy en cal"; antes, más claro y, con cuadrados, un punto negro)
       td.dataset.k = m * 32 + dia;   // su clave (calClave), para iluminarlo (iluminaCal)
-      pintaDia(td, m * 32 + dia);
+      pintaCalor(td, m * 32 + dia);
     }
   }
-  // arriba, la leyenda (2026-11-15, el usuario: "leyenda year o moth poner dia del mes", "mejor solo el primer dia de la semana en la leyenda"): solo los lunes;
-  // con un mes, su día del mes; con el año (cada fila, otro mes: la misma columna es otro día), su inicial (un rato, los siete días; y en el
-  // mes, también el 1 y hoy)
+  // arriba, la leyenda: un punto en cada lunes (2026-11-30, el usuario: "cambia las M de clac por puntos"; antes, su inicial, M; las columnas empiezan en lunes)
   const leyenda = leyendaArriba(tabla);
-  const {primero: p0, ult: u0} = meses[filas[0]];
   for (let c = 0; c < cols; c++){
     const td = leyenda.insertCell();
-    if (!unMes){ if (c % 7 == 0) td.appendChild(document.createElement('i')).className = 'lunes'; continue; }   // el año: un punto en cada lunes (2026-11-30, el usuario: "cambia las M de clac por puntos"); antes, su inicial (M)   // (las columnas empiezan en lunes)
-    const dia = diaDe(filas[0], c), d = new Date(p0.getFullYear(), p0.getMonth(), dia);
-    if (dia < 1 || dia > u0 || d < hoy || d.getDay() != 1) continue;
-    td.textContent = dia;
+    if (c % 7 == 0) td.appendChild(document.createElement('i')).className = 'lunes';
   }
-  ajustaCalendario(tabla, cols, tamPunto);
+  ajustaCalendario(tabla, cols);
   div.replaceChildren(tabla);
-  iluminaCal();   // (y dibuja los puntos: dibujaPuntos)
+  iluminaCal();
 }
 // los días de la línea abierta del listado, iluminados en el calendario (.calSel; 2026-11-18, el usuario: "tg/ al seleccionar del listado iluminar en cal los
 // dias correspondientes"): los de su evento, de inicio a fin, o todos los de su regular en los 12 meses (diasCalendario); sin ficha abierta, ninguno. Lo llaman
@@ -2139,53 +2155,16 @@ function iluminaCal(){   // (en cada día, la letra de su tipo en data-sel: su c
     td.classList.toggle('calSel', si);
     if (si) td.dataset.sel = l; else delete td.dataset.sel;
   }
-  dibujaPuntos($('calendario'));   // con puntos, el lienzo de nuevo: los de la ficha, en su color claro
-}
-// con puntos, los puntos (no las líneas) se dibujan en un lienzo encima de la tabla, cada uno con la misma imagen (una por color y tamaño) puesta en un píxel
-// entero de la pantalla: a cualquier escala (125 %, 150 %...) todos iguales (2026-11-15, el usuario: "en cal year los puntos no se ven igual, usar logos svg";
-// con elementos, redondeados o en SVG, cada uno caía en otra fracción de píxel y se suavizaba distinto). Los elementos se quedan, ocultos: el sitio de cada punto
-function dibujaPuntos(div){
-  div.querySelector('canvas.puntosCal')?.remove();
-  div.classList.remove('conLienzo');
-  const puntos = calPuntos ? [...div.querySelectorAll('.cal i:not(.tramo)')] : [];
-  if (!puntos.length) return;
-  const dpr = window.devicePixelRatio || 1, caja = div.getBoundingClientRect(), W = div.clientWidth, H = div.scrollHeight;
-  const lienzo = document.createElement('canvas'), ctx = lienzo.getContext('2d'), imagenes = new Map(), colores = new Map();
-  lienzo.className = 'puntosCal';
-  // el lienzo, un píxel suyo por cada píxel de la pantalla, empezando en uno entero: del tamaño de sus píxeles en CSS, reducido con transform (scale 1/dpr, y
-  // movido lo que falte hasta el píxel entero): con el tamaño en CSS (lo que mide / dpr), el navegador lo redondeaba y lo reescalaba un poco, y a 110 % o 125 %
-  // cada punto se suavizaba distinto
-  const ox = Math.floor(caja.left * dpr), oy = Math.floor(caja.top * dpr);
-  lienzo.width = Math.ceil((caja.left + W) * dpr) - ox; lienzo.height = Math.ceil((caja.top + H) * dpr) - oy;
-  lienzo.style.width = lienzo.width + 'px'; lienzo.style.height = lienzo.height + 'px';
-  lienzo.style.transform = `translate(${ox / dpr - caja.left}px, ${oy / dpr - caja.top}px) scale(${1 / dpr})`;
-  const imagen = (color, w, h) => {   // un punto (w = h) o una píldora (más alta que ancha), con las puntas redondas
-    const k = color + ' ' + w + ' ' + h;
-    if (!imagenes.has(k)){
-      const c = document.createElement('canvas'), x = c.getContext('2d'), r = w / 2;
-      c.width = w; c.height = h; x.fillStyle = color; x.beginPath();
-      x.arc(r, r, r, Math.PI, 0); x.arc(r, h - r, r, 0, Math.PI); x.closePath(); x.fill();
-      imagenes.set(k, c);
-    }
-    return imagenes.get(k);
-  };
-  for (const i of puntos){
-    const k = i.className + '|' + (i.closest('td').dataset.sel || '');   // (el de la ficha abierta, en su color claro: iluminaCal)
-    if (!colores.has(k)) colores.set(k, getComputedStyle(i).backgroundColor);
-    const r = i.getBoundingClientRect(), w = Math.max(2, Math.round(r.width * dpr)), h = Math.max(w, Math.round(r.height * dpr));
-    ctx.drawImage(imagen(colores.get(k), w, h), Math.round(r.left * dpr) - ox, Math.round(r.top * dpr) - oy);
-  }
-  div.appendChild(lienzo);
-  div.classList.add('conLienzo');
 }
 // las columnas del calendario, de ancho entero: el del nombre del mes (25 px) y cols de lo que quepa en el panel, redondeado hacia abajo (la tabla, de ese
-// ancho); --dx, dónde va el punto (tam px) en su celda, centrado a píxel entero. Así cada punto se pinta igual (el usuario: "no tienen los mismos pixel")
+// ancho); con gap px entre las celdas (el mes, la tabla clásica: su border-spacing), contados (antes, --dx: dónde iba el punto en su celda, sin puntos ya)
 // tg2: el panel del mapa y el calendario, más bajo (2026-11-28, el usuario: "alto panel mapa y cal 20% menos", luego "mapa,calc 15% menos alto" y "reducir
 // altura map y calc 10%"): la fila del año, 7 px (en tg, 12; un rato, 10 y 8), y las horas de la semana, 36 (en tg, 60; un rato, 48 y 40). Luego un 20 % más
 // (2026-11-30, el usuario: "aumenta el alto de cal y map un 20%": el calendario y el mapa, de 144 a 173 px): la fila del año, 9; las horas, 43
 // Con 3 px entre meses (2026-11-30, el usuario: "sube a 3px"; un rato, 6, 5, 1 y 2 px), la fila del año, 12 px, y el calendario y el mapa, 201 px (antes 10 y 177; "puedes aumentar un poco mas la altura"): el
-// último mes acaba con el mapa (2026-11-30, el usuario: "hay mas espacio para calc para aumentar la altura de los meses, iguala la altura con el mapa"); un rato, filas de 9 y 8 px vacíos abajo
-const CAL_ALTO_ANYO = 12, CAL_ALTO_HORAS = 43;
+// último mes acaba con el mapa (2026-11-30, el usuario: "hay mas espacio para calc para aumentar la altura de los meses, iguala la altura con el mapa"); un rato, filas de 9 y 8 px vacíos abajo.
+// La fila del año, en el CSS (.calTabla td: 12 px; antes, también aquí, CAL_ALTO_ANYO, para repartirla entre las franjas de los tipos)
+const CAL_ALTO = 201;   // el alto del calendario, el del mapa (CSS: .calendario, .mapa): la semana lo llena (las horas, lo que queda; antes, CAL_ALTO_HORAS, 43 px)
 const CAL_TH = 25;   // la columna 1 (los meses): el botón del triángulo abierto, 23 px, y 2 de hueco a su derecha (2026-11-16, el usuario: "separa 2px dere y abajo del expansor"; antes 23: "col1 en cal mismo ancho que el boton triangulo"; y antes 25)
 // la fila de la leyenda (los días), arriba, y en su primera celda, la de los meses, el ocultador ▲ (2026-11-16, el usuario: "los dias arriba, fuente +2px,
 // primera columna expansor y meses centrados"; antes, debajo, y el ocultador en la línea de encima del calendario)
@@ -2196,12 +2175,11 @@ function leyendaArriba(tabla){
   f.appendChild(th);
   return f;
 }
-function ajustaCalendario(tabla, cols, tam){
-  const w = Math.max(1, Math.floor(($('calendario').clientWidth - CAL_TH) / cols)), cg = document.createElement('colgroup');
+function ajustaCalendario(tabla, cols, gap = 0){
+  const w = Math.max(1, Math.floor(($('calendario').clientWidth - CAL_TH - gap * (cols + 2)) / cols)), cg = document.createElement('colgroup');
   for (let c = 0; c <= cols; c++){ const col = cg.appendChild(document.createElement('col')); col.style.width = (c ? w : CAL_TH) + 'px'; }
   tabla.prepend(cg);
-  tabla.style.width = CAL_TH + cols * w + 'px';
-  tabla.style.setProperty('--dx', Math.max(0, Math.floor((w - tam) / 2)) + 'px');
+  tabla.style.width = CAL_TH + cols * w + gap * (cols + 2) + 'px';
 }
 // otro ancho del panel (la ventana, el zoom): las columnas, otra vez
 let anchoCal = 0;
@@ -2288,7 +2266,7 @@ const bandera = k => '<img src="img/bandera-' + k + '.svg" alt="">';
 // los controles (el listado y la ficha usan los mismos MESES y DIAS_SEM, sin traducir). Los países, con el navegador (nombrePais)
 const TEXTOS = {
   ko: {'search tango…': '탱고 검색…', 'all registers': '전체 기록', 'ALL': '전체', 'community': '커뮤니티', 'events': '이벤트',
-       'sources': '정보원', 'festival': '페스티벌', 'favorite': '즐겨찾기', 'regulars': '정기', 'crazy mode': '크레이지 모드', 'note: Crazy Mode is no showing regulars in year': '참고: 크레이지 모드의 연간 보기에는 정기 모임이 나오지 않음', 'seminar': '세미나', 'academy': '아카데미', 'milonga': '밀롱가', 'practica': '쁘락띠까',
+       'sources': '정보원', 'festival': '페스티벌', 'favorite': '즐겨찾기', 'regulars': '정기', 'crazy events mode': '크레이지 이벤트 모드', 'note: Crazy Mode is no showing regulars in year': '참고: 크레이지 모드의 연간 보기에는 정기 모임이 나오지 않음', 'seminar': '세미나', 'academy': '아카데미', 'milonga': '밀롱가', 'practica': '쁘락띠까',
        'tanguer@': '땅게로', 'couple': '커플', 'group': '그룹', 'organizer': '주최자', 'artist': '아티스트',
        'tangoDJ': '탱고 DJ', 'writer': '작가', 'teacher': '강사', 'shop': '상점', 'hostel': '숙소', 'milonguera': '밀롱게라', 'dancer': '댄서', 'source': '정보원',
        'World': '전 세계', 'Asia': '아시아', 'Europe': '유럽', 'America': '아메리카', 'Africa': '아프리카', 'Oceania': '오세아니아', 'no area': '지역 없음',
@@ -2298,9 +2276,9 @@ const TEXTOS = {
        'see by venue': '장소별 보기', 'see by time': '시간별 보기', 'see by month': '월별 보기',
        'switch to grid': '격자로 보기', 'switch to list': '목록으로 보기', 'show / hide the map': '지도 보이기 / 숨기기', 'map: not applicable here': '여기서는 지도 없음',
        'map: not available': '지도를 쓸 수 없음', 'copy link': '링크 복사', 'language': '언어', 'items': '항목', 'max {n} elements': '최대 {n}개', 'list': '목록', 'grid': '격자',
-       'how': '어떻게', 'where': '어디서', 'when': '언제', 'who': '누구', 'no dates for this type': '이 유형에는 날짜 없음'},
+       'what': '무엇', 'where': '어디서', 'when': '언제', 'no dates for this type': '이 유형에는 날짜 없음'},
   zh: {'search tango…': '搜索探戈…', 'all registers': '全部记录', 'ALL': '全部', 'community': '社群', 'events': '活动',
-       'sources': '信息源', 'festival': '探戈节', 'favorite': '收藏', 'regulars': '定期', 'crazy mode': '疯狂模式', 'note: Crazy Mode is no showing regulars in year': '注：疯狂模式的年视图不显示定期活动', 'seminar': '研讨会', 'academy': '学院', 'milonga': '米隆加', 'practica': '练习会',
+       'sources': '信息源', 'festival': '探戈节', 'favorite': '收藏', 'regulars': '定期', 'crazy events mode': '疯狂活动模式', 'note: Crazy Mode is no showing regulars in year': '注：疯狂模式的年视图不显示定期活动', 'seminar': '研讨会', 'academy': '学院', 'milonga': '米隆加', 'practica': '练习会',
        'tanguer@': '探戈舞者', 'couple': '舞伴', 'group': '团体', 'organizer': '主办方', 'artist': '艺术家',
        'tangoDJ': '探戈DJ', 'writer': '作者', 'teacher': '老师', 'shop': '商店', 'hostel': '住宿', 'milonguera': '米隆加舞者', 'dancer': '舞者', 'source': '信息源',
        'World': '全世界', 'Asia': '亚洲', 'Europe': '欧洲', 'America': '美洲', 'Africa': '非洲', 'Oceania': '大洋洲', 'no area': '无地区',
@@ -2310,9 +2288,9 @@ const TEXTOS = {
        'see by venue': '按场地查看', 'see by time': '按时间查看', 'see by month': '按月查看',
        'switch to grid': '网格视图', 'switch to list': '列表视图', 'show / hide the map': '显示 / 隐藏地图', 'map: not applicable here': '此处无地图',
        'map: not available': '地图不可用', 'copy link': '复制链接', 'language': '语言', 'items': '项', 'max {n} elements': '最多 {n} 项', 'list': '列表', 'grid': '网格',
-       'how': '怎样', 'where': '哪里', 'when': '何时', 'who': '谁', 'no dates for this type': '此类型没有日期'},
+       'what': '什么', 'where': '哪里', 'when': '何时', 'no dates for this type': '此类型没有日期'},
   ja: {'search tango…': 'タンゴを検索…', 'all registers': '全記録', 'ALL': 'すべて', 'community': 'コミュニティ', 'events': 'イベント',
-       'sources': '情報源', 'festival': 'フェスティバル', 'favorite': 'お気に入り', 'regulars': '定期', 'crazy mode': 'クレイジーモード', 'note: Crazy Mode is no showing regulars in year': '注：クレイジーモードの年表示では定期は表示されません', 'seminar': 'セミナー', 'academy': 'アカデミー', 'milonga': 'ミロンガ', 'practica': 'プラクティカ',
+       'sources': '情報源', 'festival': 'フェスティバル', 'favorite': 'お気に入り', 'regulars': '定期', 'crazy events mode': 'クレイジーイベントモード', 'note: Crazy Mode is no showing regulars in year': '注：クレイジーモードの年表示では定期は表示されません', 'seminar': 'セミナー', 'academy': 'アカデミー', 'milonga': 'ミロンガ', 'practica': 'プラクティカ',
        'tanguer@': 'タンゲーロ', 'couple': 'カップル', 'group': 'グループ', 'organizer': '主催者', 'artist': 'アーティスト',
        'tangoDJ': 'タンゴDJ', 'writer': 'ライター', 'teacher': '講師', 'shop': 'ショップ', 'hostel': '宿泊', 'milonguera': 'ミロンゲーラ', 'dancer': 'ダンサー', 'source': '情報源',
        'World': '全世界', 'Asia': 'アジア', 'Europe': 'ヨーロッパ', 'America': 'アメリカ大陸', 'Africa': 'アフリカ', 'Oceania': 'オセアニア', 'no area': '地域なし',
@@ -2322,7 +2300,7 @@ const TEXTOS = {
        'see by venue': '会場別に見る', 'see by time': '時間別に見る', 'see by month': '月別に見る',
        'switch to grid': 'グリッド表示', 'switch to list': 'リスト表示', 'show / hide the map': '地図の表示 / 非表示', 'map: not applicable here': 'ここでは地図なし',
        'map: not available': '地図は使えません', 'copy link': 'リンクをコピー', 'language': '言語', 'items': '件', 'max {n} elements': '最大 {n}件', 'list': 'リスト', 'grid': 'グリッド',
-       'how': 'どのように', 'where': 'どこで', 'when': 'いつ', 'who': 'だれ', 'no dates for this type': 'この種類には日付がありません'}
+       'what': '何', 'where': 'どこで', 'when': 'いつ', 'no dates for this type': 'この種類には日付がありません'}
 };
 const tr = t => (TEXTOS[idioma] || {})[t] || t;
 // el nombre de un país en el idioma elegido: su código ISO (paises.js) y el del navegador (Intl.DisplayNames); los que no tienen código propio, aquí
@@ -2888,6 +2866,9 @@ function pintaFotoCiudad(){
 // sube un nivel: la ciudad, a su país; el país, a su área; el área, a World (en tg, con back ◀ y las migas). Todos en una lista con su scroll, el elegido a
 // la vista. Sin mirar lo que se ve en el mapa (en tg, los países y las ciudades, solo los del encuadre): el árbol no cambia al mover el mapa
 const RAMA = '<svg class="iRama" viewBox="0 0 10 10" aria-hidden="true"><path d="M3.5 1.5L7 5l-3.5 3.5"/></svg>';   // (también en la lista de cómo, pintaTipos)
+// los que no tienen expansor, un punto en su sitio: en what, sources, all registers y crazy mode (2026-12-02, el usuario: «los que no tienen expansor poner
+// un punto»); en where, World y las ciudades (el usuario: «where tb usa los puntos para sus opciones sin >»)
+const PUNTO = '<svg class="iRama iPunto" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="1.6"/></svg>';
 function pintaCiudades(){
   if (tiraEnVuelo) return;   // deshabilitada hasta que el mapa acabe de moverse (tiraLlena)
   const div = $('ciudadesMapa');
@@ -2912,7 +2893,7 @@ function pintaCiudades(){
     s.className = 'n' + nivel;
     s.setAttribute('role', 'button');
     if (rama) s.insertAdjacentHTML('beforeend', RAMA);   // las áreas y los países: su flecha, ▸ cerrada, ▾ abierta
-    else if (nivel == 1) s.classList.add('mundo');   // World, sin flecha: no se abre (las áreas van a su lado)
+    else s.insertAdjacentHTML('beforeend', PUNTO);   // World (no se abre: las áreas van a su lado) y las ciudades, sin flecha: su punto
     s.classList.toggle('abierta', abierta);
     s.classList.toggle('sel', elegido);   // lo último elegido
     const nom = s.appendChild(document.createElement('span')), num = s.appendChild(document.createElement('span'));
@@ -2950,7 +2931,7 @@ function pintaCiudades(){
 let anchoBotones = 0;
 new ResizeObserver(() => { if ($('ciudadesMapa').clientWidth != anchoBotones && personas.length) pintaCiudades(); }).observe($('ciudadesMapa'));
 
-const PRIMEROS = {group: 'academy',   /* (un grupo es una academia: en su ficha, type academy) */ [COM]: 'community', [EVS]: 'events', [REGS]: 'regulars', [LOCO]: 'crazy mode', [FAV]: 'favorite', [LIS]: 'sources',   /* (2026-11-10, el usuario: "cambia sources por link en el selector de tipo"; antes, links) */ [FES]: 'festival', [SEM]: 'seminar', [ACA]: 'academy', [MIL]: 'milonga', [PRA]: 'practica', [PEO]: 'tanguer@', couple: 'couple',   /* (2026-11-18, el usuario: "ren artist to couple"; antes, artist couple: 2026-11-10, "usa artis couple en vez de couple") */ org: 'organizer', art: 'artist'};
+const PRIMEROS = {group: 'academy',   /* (un grupo es una academia: en su ficha, type academy) */ [COM]: 'community', [EVS]: 'events', [REGS]: 'regulars', [LOCO]: 'crazy events mode',   /* (2026-12-02, el usuario: «crazy ... -> crazy events mode»; antes, crazy mode) */ [FAV]: 'favorite', [LIS]: 'sources',   /* (2026-11-10, el usuario: "cambia sources por link en el selector de tipo"; antes, links) */ [FES]: 'festival', [SEM]: 'seminar', [ACA]: 'academy', [MIL]: 'milonga', [PRA]: 'practica', [PEO]: 'tanguer@', couple: 'couple',   /* (2026-11-18, el usuario: "ren artist to couple"; antes, artist couple: 2026-11-10, "usa artis couple en vez de couple") */ org: 'organizer', art: 'artist'};
 function rutaListado(a, r, fs, dias, conRoles, n, conR){   // conR: el botón R se puede usar (hay regulares y no es WEEK)   // la de la cabecera, tras el selector del tipo: World > área > país > ciudad > los roles (n líneas; el tiempo, en la caja del total)
   const lugar = lugarSel && ((porLugarMapa.get(lugarSel) || [])[0] || personas.find(p => p.pos && claveMarca(p) == lugarSel));   // con el mapa cerrado, porLugarMapa puede no tenerlo
   const [paisC, ciudadC] = (ciudadSel || '').split('|');
@@ -3058,12 +3039,10 @@ function rutaListado(a, r, fs, dias, conRoles, n, conR){   // conR: el botón R 
   copia.onclick = () => copiaUrl(copia, urlRuta());
   $('rutaCopia').replaceChildren(copia);   // al final de la línea, tras los botones de la 3
   // tg2: en la cabecera de cada sección del menú, lo elegido en ella (se lee con la sección plegada): el tipo, el lugar, el tiempo y los roles
-  const nomTipo = tr(r == TODOS ? 'all registers' : PRIMEROS[r] || textoRol(r)), deQuien = TIPOS_QUIEN.includes(r);   // (el tipo, en cómo o en quién)
-  $('vComo').textContent = deQuien ? '' : nomTipo;
+  $('vComo').textContent = tr(r == TODOS ? 'all registers' : PRIMEROS[r] || textoRol(r));   // (el tipo, en what: también el de la community)
   $('vDonde').textContent = (ciudadSel ? ciudadC || paisC : lugar ? lugar.ciudad || lugar.lugar : '') || (paisSel ? nombrePais(paisSel.feature.properties.nombres[0]) : '')
                             || (a == TODOS ? tr('World') : tr(a == '-' ? 'no area' : a));
   $('vCuando').textContent = tiempo;
-  $('vQuien').textContent = deQuien ? nomTipo : '';   // (los roles, solo en la primera línea del listado: 2026-11-28, el usuario: "roles mostrar solo en cabecerea listado")
 }
 // tg2: los roles de la primera línea del listado, enteros; si la línea no cabe, en 3 letras. Otra vez con otro ancho
 function ajustaRoles(){
@@ -3098,7 +3077,7 @@ function buscaRuta(){   // el ?... de la ruta
 }
 function urlRuta(tw, mas = ''){   // tw: la de tangoworld (los mismos parámetros; publicada, /i del Worker; en local, app.tw); mas: otro parámetro (&s=venue: un see by)
   const busca = (tw ? buscaRuta().replace(/([?&]b=)fes\b/, '$1' + EVT) : buscaRuta()) + mas;   // tangoworld solo conoce evt
-  if (tw) return URL_FICHA ? URL_FICHA.replace(/\/w$/, '/i') + busca : new URL('../app.tw/index.htm', location.href).href + busca;
+  if (tw) return URL_FICHA ? URL_FICHA.replace(/\/w$/, '/i') + busca : new URL('../app.tw/run.htm', location.href).href + busca;
   return URL_FICHA ? URL_FICHA + busca : location.origin + location.pathname + busca + location.hash;   // publicada, el Worker (/w; /i para tangoworld): sin la clave a la vista
 }
 
@@ -3301,6 +3280,10 @@ function pinta(){
   // línea: "el logo de tipo va delante del nombre no al inicio de la fila"); solo si el tipo elegido junta varios (all, community, events...): con uno solo,
   // todos llevarían el mismo ("si tengo solo una opcion del select puedo quitar los logos del listado")
   const conTipo = [TODOS, COM, EVS, REGS, LOCO, FAV, PEO, ART].includes($('selRol').value || $('selRol').dataset.inicial || TODOS);   // (tanguer@ junta personas y parejas: el logo, T o C, las distingue)
+  // las primeras columnas, tipo, fecha.CID y enlace (2026-12-02, el usuario: «listado primera columnas tipo,fecha.CID,enlace»; antes, el enlace, la
+  // fecha y el logo del tipo delante del nombre); sin ningún logo de tipo, sin su columna
+  const conLogo = p => conTipo && letraTipo(p) || favorito(p);
+  div.classList.toggle('sinTipo', !filas.slice(0, MAX_LISTADO).some(({p}) => conLogo(p)));
   const vistos = new Set();
   for (const {p, dia} of filas.slice(0, MAX_LISTADO)){
     const c = document.createElement('div');
@@ -3315,25 +3298,26 @@ function pinta(){
       padre.appendChild(s);
       return s;
     };
-    c.appendChild(iconoFila(p));   // el logo siempre al inicio de la línea; luego la fecha y el nombre
+    // el logo de su tipo, la primera columna; un favorito, con borde amarillo y, sin el logo de su tipo, el de favorite (el círculo amarillo) (2026-11-30, el
+    // usuario: "favorito sin estrella solo circulo grueso amarillo, en el select, y el listado quitar la estrella y poner borde amarillo en el logo")
+    if (!div.classList.contains('sinTipo')){ const t = span('fTipo', ''); if (conLogo(p)) t.append(logoFav(p, conTipo)); }
     // la fecha y la ciudad, un solo texto: MMM.DD.CCC, el mes, el día y la ciudad en 3 letras (2026-11-11, el usuario: "listado MMM.DD.CCC"; antes, en dos columnas,
     // la fecha con su día de la semana, THU.NOV.12 o TODAY.WED, y la ciudad). La ciudad, de CIUDADES_ABREV de paises.js ("pon las ciudades en el listado despues
     // de la fecha usando la lista creada por tangoinfo/ 3 letras"); entera, en la ficha. Sin fecha (las personas), solo la ciudad. Las letras y los números,
     // estrechados (.fLetras); el punto y el guion, en media letra (.fSigno)
     const f = span('fFecha', '');
-    const fecha = dia ? mesDia(dia) : p.evento ? fechaListado(p) : '';   // una vez de una regular: su día
+    // MMMDD, sin punto (2026-12-02, el usuario: «fecha MMMDD»; antes, NOV.04): NOV04.MAD
+    const fecha = (dia ? mesDia(dia) : p.evento ? fechaListado(p) : '').replace('.', '');   // una vez de una regular: su día
     // con una ciudad elegida (o su marca del mapa), sin la ciudad: todas son de ella (2026-11-11, el usuario: "si tengo una ciudad seleccionada puedo quitar .CCC del listado")
     for (const trozo of [fecha, ciudadSel || lugarSel ? '' : abrevCiudad(p)].filter(Boolean).join('.').split(/([.-])/)){
       if (trozo == '.' || trozo == '-') span('fSigno', trozo, f);
       else if (trozo) span('fLetras', trozo, f);
     }
+    c.appendChild(iconoFila(p));   // el enlace, tras la fecha
     const textos = document.createElement('div');
     textos.className = 'fTexto';
     c.appendChild(textos);
     const nombre = span('fNombre', '', textos);   // el título, estrechado como la fecha: su texto en una caja (fNomCaja) que corta con … (fNomTexto)
-    // el logo de su tipo, delante del nombre; un favorito, con borde amarillo y, sin el logo de su tipo, el de favorite (el círculo amarillo) (2026-11-30, el usuario: "favorito sin estrella solo circulo grueso amarillo, en el select, y el listado quitar la estrella y poner borde amarillo en el logo");
-    // antes, tras el logo, la ★ en su círculo
-    if (conTipo && letraTipo(p) || favorito(p)) nombre.append(logoFav(p, conTipo));
     // una source, sin el último trozo de su dominio: hongkongtango.com -> hongkongtango, agendadeltango.com Madrid -> agendadeltango Madrid (2026-11-11, el usuario:
     // "para mostar las sources en el listado quita el ultimo subdominio (ej .com)")
     // con R en condensed, una regular mensual (o cada dos semanas), sus semanas tras el nombre: Milonga X (1ª3ª) (2026-11-18, el usuario: "(R) condensed => ...
@@ -3576,7 +3560,7 @@ function muestraInfo(){
   $('fCuerpo').innerHTML = '';
   const d = document.createElement('div');
   d.className = 'texto';
-  d.innerHTML = '<iframe id="kkTexto" src="atribucionkk.htm?v=public version" aria-label="KoKoTango"></iframe>' +   // el común, de fuera de tg/ (tg2: sin letra=tg, la letra de tangoglobe)
+  d.innerHTML = '<iframe id="kkTexto" src="atkk.htm?fondo=no&interlineado=doble&v=public version" aria-label="KoKoTango"></iframe>' +   // el común, de fuera de tg/ (tg2: sin letra=tg, la letra de tangoglobe); sin su fondo oscuro, solo el del popup, y el interlineado doble (2026-12-01, el usuario: "tg/ kk popup, quitar el fondo oscuro, deja solo el claro, aumenta interlineado a doble")
                 '<p class="enlaces"><a id="aTw" href="#" target="_blank" rel="noopener">⇒ goto tangoworld</a></p>';   // con la ruta de las migas
   $('fCuerpo').appendChild(d);
   $('aTw').onclick = () => { $('aTw').href = urlRuta(true); };
@@ -3997,12 +3981,6 @@ function conecta(){
   $('dCerrar').onclick = cierraFicha;
   $('bMapa').onclick = abreCierraMapa;
   $('bListado').onclick = () => { enListado = !enListado; sinEncuadre = true; pinta(); };
-  // C: los contadores de las líneas 3 y 4, a la vista o no; al abrir, apagada. La tercera línea, otra vez: el ancho de sus botones lo mide con lo que se ve
-  // (tg2: en el menú, donde están las listas y las tiras; en tg, en la cabecera)
-  const pintaContador = () => { const on = !$('menu').classList.contains('sinContadores'); $('bContador').classList.toggle('activo', on); $('bContador').setAttribute('aria-pressed', String(on)); };
-  $('menu').classList.add('sinContadores');
-  pintaContador();
-  $('bContador').onclick = () => { $('menu').classList.toggle('sinContadores'); pintaContador(); pintaCiudades(); ajustaTira(); };
   $('bIdioma').onclick = e => { e.stopPropagation(); abreIdioma($('menuIdioma').classList.contains('oculto')); };
   document.addEventListener('click', e => { if (!e.target.closest('.selIdioma')) abreIdioma(false); });   // fuera del selector, se cierra
   document.addEventListener('keydown', e => { if (e.key == 'Escape') abreIdioma(false); });
@@ -4087,7 +4065,6 @@ const copiaSee = (b, see) => copiaUrl(b, urlRuta(false, '&s=' + see));   // la u
 // (isMovil), un cajón encima del contenido (bMenuMovil lo abre; el velo, bMenu o Escape lo cierran). Dentro, cuatro secciones, el primer nivel: cómo (el tipo:
 // eventos y fuentes; list / grid y C), dónde (áreas, países o ciudades, y la foto de la ciudad), cuándo (YEAR | WEEK, meses o días) y quién (el tipo: community;
 // y los roles de tanguer@); cada una se despliega (segundo nivel: los controles de tg; dónde, en árbol de tres), una sola a la vez, y al cargar están todas plegadas. Desde la barra de iconos, un clic en una sección abre el menú con ella
-const SECCIONES = ['donde', 'como', 'quien', 'cuando'];   // (en el menú, por este orden: where, how, who, when; 2026-11-28, el usuario)
 const leeNav = (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } };
 const guardaNav = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
 let menuCerrado = leeNav('tg2.menuCerrado', '0') == '1';
@@ -4135,36 +4112,38 @@ $('menuBusca').addEventListener('click', () => { if (!isMovil() && menuCerrado){
 // (#selRol, oculto: el que guarda el tipo y lee todo el programa); al elegir en uno, ese tipo en el de tg y su onchange, como en tg. El otro, sin nada (—)
 // tg2: cómo y quién, en lista, como el árbol de dónde (2026-11-28, el usuario: "el selector de how como en de area", "igual en who"; antes, dos selectores):
 // en cómo, all registers, como World, sin flecha; los grupos con hijos (events, regulars), con su flecha, y bajo el abierto (el elegido o el del tipo
-// elegido), sus tipos; crazy mode y sources, sin flecha. En quién, community, el único grupo: sin flecha y sus tipos siempre debajo (2026-11-28, el usuario:
-// "who community no lleva expansor es unico"). Al pulsar uno, se elige (#selRol, el de tg, y su onchange); el elegido, otra vez, sube un nivel: el tipo, a su
-// grupo; el grupo, a all registers (community, no: es la primera de quién, como World). La lista sin el tipo elegido, sin nada elegido. Sin contadores (como
-// el selector de tg)
+// elegido), sus tipos; crazy mode y sources, sin flecha. Debajo, community, con su flecha y sus tipos bajo ella si está abierta, como events (2026-12-02, el
+// usuario: «community sin separador expansor como events»; antes, en who, sin flecha y sus tipos siempre debajo). Al pulsar uno, se elige (#selRol, el de tg,
+// y su onchange); el elegido, otra vez, sube un nivel: el tipo, a su grupo; el grupo, a all registers. La lista sin el tipo elegido, sin nada elegido. Sin
+// contadores (como el selector de tg)
 const TIPOS_QUIEN = [COM, PEO, ACA, ART];
 function pintaTipos(){
   const r = $('selRol').value || $('selRol').dataset.inicial || TODOS;
   const elige = v => { $('selRol').value = v; cambia($('selRol')); };   // (con su onchange)
-  for (const [id, quien] of [['tiposComo', false], ['tiposQuien', true]]){
-    // las opciones de #selRol de esta sección; su grupo, la última en negrita de delante (opciones: los tipos de un grupo, .dentro)
-    const ops = [...$('selRol').options].filter(o => TIPOS_QUIEN.includes(o.value) == quien), grupoDe = new Map();
+  // dos listas: sources (la primera; 2026-12-02, el usuario: «sources al inicio sin R»), all registers, events, regulars y crazy events mode (tras regulars: «crazy
+  // detras de regular»; un rato, al final); y community, con los roles de tanguer@ debajo
+  for (const [id, deLista] of [['tiposComo', o => !TIPOS_QUIEN.includes(o.value)], ['tiposQuien', o => TIPOS_QUIEN.includes(o.value)]]){
+    // las opciones de #selRol de esta lista; su grupo, la última en negrita de delante (opciones: los tipos de un grupo, .dentro)
+    const ops = [...$('selRol').options].filter(deLista).sort((a, b) => (b.value == LIS) - (a.value == LIS)), grupoDe = new Map();
     let grupo = null;
     for (const o of ops) if (o.classList.contains('dentro')) grupoDe.set(o.value, grupo); else grupo = o.classList.contains('negrita') ? o.value : null;
     const conHijos = new Set(grupoDe.values()), abierto = grupoDe.get(r) || (conHijos.has(r) ? r : null);
     const filas = [];
     for (const o of ops){
       const v = o.value, hijo = grupoDe.has(v);
-      if (hijo && grupoDe.get(v) != abierto && !quien) continue;
+      if (hijo && grupoDe.get(v) != abierto) continue;
       const s = document.createElement('span');
       s.className = hijo ? 'n2' : 'n1';
       s.setAttribute('role', 'button');
-      if (conHijos.has(v) && !quien) s.insertAdjacentHTML('beforeend', RAMA);
-      else if (!hijo) s.classList.add('mundo');   // sin flecha: su texto, con el de los grupos
-      s.classList.toggle('abierta', v == abierto && !quien);
+      if (conHijos.has(v)) s.insertAdjacentHTML('beforeend', RAMA);
+      else if (!hijo) s.insertAdjacentHTML('beforeend', PUNTO);   // sin flecha, su punto (antes, .mundo: su texto, con el de los grupos)
+      s.classList.toggle('abierta', v == abierto);
       s.classList.toggle('sel', v == r);
-      if (LETRA_TIPO[v]) s.append(logoTipo(LETRA_TIPO[v], LOGO_BORDE.includes(v)));
+      if (LETRA_TIPO[v] && v != LIS) s.append(logoTipo(LETRA_TIPO[v], LOGO_BORDE.includes(v)));   // (sources, sin su R)
       const nom = s.appendChild(document.createElement('span'));
       nom.className = 'nom';
       nom.textContent = o.lastChild.textContent;   // (su texto, sin el logo de la opción)
-      s.onclick = () => { if (v != r) elige(v); else if (hijo) elige(grupoDe.get(v)); else if (!quien && v != TODOS) elige(TODOS); };
+      s.onclick = () => { if (v != r) elige(v); else if (hijo) elige(grupoDe.get(v)); else if (v != TODOS) elige(TODOS); };
       filas.push(s);
     }
     $(id).replaceChildren(...filas);

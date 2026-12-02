@@ -1,5 +1,5 @@
 // ciudades.js : coordenadas [lat, lon] de cada "País|Ciudad" de los datos, para
-// el mapa de app.tg/index.htm. Copia de CIUDAD_COORD de import/geo.py (corregir
+// el mapa de app.tg/run.htm. Copia de CIUDAD_COORD de import/geo.py (corregir
 // allí): la escribe import/coords.py en cada join (y en --res2, coords.py busca). null: no encontrada.
 var CIUDADES_COORD = {
 "Argentina|Avellaneda": [-34.6648, -58.3628],
@@ -468,6 +468,7 @@ var CIUDADES_COORD = {
 "Germany|Recklinghausen": [51.6038, 7.2005],
 "Germany|Rhein": [50.4678, 7.352],
 "Germany|Riedstadt": [49.8432, 8.4672],
+"Germany|Rimsting": [47.8833, 12.3333],
 "Germany|Saarbrücken": [49.2382, 6.9975],
 "Germany|Schnega": [52.8893, 10.8914],
 "Germany|Schönau im Schwarzwald": [47.7862, 7.8934],
@@ -1053,6 +1054,7 @@ var CIUDADES_COORD = {
 "United States|Berkeley": [37.8715, -122.273],
 "United States|Boise": [43.615, -116.2023],
 "United States|Boston": [42.3588, -71.0578],
+"United States|Burlingame": [37.5841, -122.3661],
 "United States|Cambridge": [42.3656, -71.104],
 "United States|Charlotte": [35.2271, -80.8409],
 "United States|Dallas": [32.7763, -96.7969],
