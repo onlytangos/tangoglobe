@@ -2,7 +2,7 @@
 
 var CAMPO = {
   "area": 0,"country": 1,"city": 2,"tipo": 3,"name": 4,
-  "varios": 5,"roles": 6,"urlfb": 7,"idfoto": 8,"id": 9
+  "varios": 5,"roles": 6,"urlfb": 7,"idfoto": 8,"id": 9,"barrio": 10
 };
 
 // varios (gramática arriba) -> {nom: [valores]}; las listas {v1¬v2}, en sus
@@ -166,7 +166,7 @@ const AGENDAS_WEB=/^https?:\/\/(www\.)?(agendadeltango\.com|canarytango\.com|hoy
 function esAgendaWeb(u){ return AGENDAS_WEB.test(String(u||'')); }
 
 // ═══════════════ UTILIDADES DE LAS PÁGINAS ═══════════════
-// (app.tw/index.htm, app.tg/index.htm y cmd.review/admin.htm)
+// (app.tw/run.htm, app.tg/run.htm y cmd.review/admin.htm)
 
 // true si el tipo (campo 4) es de un evento, venue, milonga, academy o list (su primera
 // palabra); si no, es una persona. Única regla para distinguirlos en las
