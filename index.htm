@@ -88,9 +88,9 @@
   .bIcono:hover { background: var(--hoverFuerte); color: var(--texto); }
 
   /* ===================== la página: el menú a la izquierda, el contenido a la derecha ===================== */
-  /* el menú y el contenido, juntos, 900 px como mucho, centrados (2026-12-04, el usuario: «menu y contenido juntos 900px»); en el móvil, el
+  /* el menú y el contenido, juntos, 1000 px como mucho, centrados (2026-12-11, el usuario: «pasalo a 1000px»; antes 1200, y antes 900: «menu y contenido juntos 900px»); en el móvil, el
      menú es un cajón (@media 720: .app, display block) */
-  .app { display: grid; grid-template-columns: var(--anchoMenu) minmax(0, 1fr); align-items: start; min-height: 100vh; max-width: 900px; margin: 0 auto; }
+  .app { display: grid; grid-template-columns: var(--anchoMenu) minmax(0, 1fr); align-items: start; min-height: 100vh; max-width: 1000px; margin: 0 auto; }
   .app.menuCerrado { grid-template-columns: var(--anchoRail) minmax(0, 1fr); }
 
   /* ---------- el menú ---------- */
@@ -169,8 +169,8 @@
   .copiaRuta:hover { background: var(--hoverFuerte); color: var(--texto); }
   .copiaRuta svg { display: block; width: 17px; height: 17px; }
 
-  /* el contenido, 900 px como mucho, centrado (2026-12-04, el usuario: «el contenido completo queda a 900 px centrado como maximo»; antes, 1400) */
-  .paneles { --hueco: 16px; width: 100%; max-width: 900px; box-sizing: border-box; margin: 0 auto; padding: var(--hueco) 20px 24px 0; display: flex; flex-direction: column; gap: var(--hueco); }
+  /* el contenido, 1000 px como mucho, centrado (2026-12-11, el usuario: «pasalo a 1000px»; antes 1200, y antes 900: «el contenido completo queda a 900 px centrado como maximo»; y antes, 1400) */
+  .paneles { --hueco: 16px; width: 100%; max-width: 1000px; box-sizing: border-box; margin: 0 auto; padding: var(--hueco) 20px 24px 0; display: flex; flex-direction: column; gap: var(--hueco); }
   /* (sin hueco a la izquierda: los paneles, pegados al menú; 2026-12-04, el usuario: «quita el margin entre el menu y los contenidos»; antes, 20 px; en el móvil, 10, como siempre) */
   .tarjeta { box-sizing: border-box; min-width: 0; background: var(--tarjeta); border: 1px solid var(--linea); border-radius: var(--radio); }
   /* arriba, el mapa y el calendario, uno junto a otro; si uno está cerrado (su botón, una barra) o no hay calendario, uno sobre otro */
@@ -252,13 +252,20 @@
   .calendario .calTabla td[data-sel="F"] i.lF, .calendario .calTabla td[data-sel="S"] i.lS,
   .calendario .calTabla td[data-sel="M"] i.lM, .calendario .calTabla td[data-sel="P"] i.lP { background: var(--colSel); }
   /* el mapa de calor, sin favoritos (2026-12-02, el usuario: «mapa de calor sin favoritos»; antes, su día en el tono brillante de su tipo y entero) */
-  /* el mes, la tabla clásica de un calendario (2026-12-02, el usuario: "para month representamos el mes como la tabla clasica del calendario"): de lunes a
-     domingo, una fila por semana (--semanas, de 4 a 6) del alto que deje el año (201 px), 3 px entre los días; su número arriba a la izquierda, sobre su calor */
-  .calendario.unMes .calTabla { border-spacing: 3px; }
-  .calendario.unMes .calTabla td, .calendario.unMes .calTabla th { height: calc((201px - 16px - 3px * (var(--semanas, 5) + 2)) / var(--semanas, 5)); vertical-align: top; }
-  .calendario.unMes .calTabla td .num { position: relative; z-index: 1; display: block; padding: 3px 4px; font-family: var(--letraNum); font-size: 10px; line-height: 10px;
-                                        text-align: left; color: var(--texto); text-shadow: 0 0 2px var(--negro), 0 0 2px var(--negro); }
-  .calendario.unMes .calTabla td.pasado .num { color: var(--texto3); text-shadow: none; }   /* los que ya pasaron: su número, sin color */
+  /* el mes, como el año (2026-12-11, el usuario: «cambia la vista mensual igual que la vista anual, eje x dias, una barra horizontal por cada evento»; antes,
+     la tabla clásica de un calendario): una fila por semana, de lunes a domingo («dias por semanas eje y , eje x los dias»), una raya entre los días; cada ficha, su barra (pintaCalendario),
+     encima de los días que cruza (z-index); la de la ficha abierta, más clara */
+  .calendario.unMes .calTabla th { vertical-align: top; }
+  .calendario.unMes .calTabla td.d + td.d::after { content: ''; position: absolute; z-index: 2; top: 0; bottom: 0; left: 0; width: 1px; background: var(--guia); }   /* una raya entre los días, como en la semana */
+  .calendario.unMes .barra { position: absolute; z-index: 1; left: 1px; border-radius: 2px; }
+  .calendario.unMes .barra.lF { background: var(--calF); }
+  .calendario.unMes .barra.lM { background: var(--calM); }
+  .calendario.unMes .barra.lS { background: var(--calS); }
+  .calendario.unMes .barra.lP { background: var(--calP); }
+  .calendario.unMes .barra.sel.lF { background: var(--calFClaro); }
+  .calendario.unMes .barra.sel.lM { background: var(--calMClaro); }
+  .calendario.unMes .barra.sel.lS { background: var(--calSClaro); }
+  .calendario.unMes .barra.sel.lP { background: var(--calPClaro); }
   .calendario.semana .calTabla td, .calendario.semana .calTabla th { height: 48px; vertical-align: top; position: relative; }
   .calendario.semana .calTabla td.d { background: none; }
   .calendario.semana .fondo { position: absolute; left: 0; right: 0; background: var(--calDia); }
@@ -266,7 +273,9 @@
   .calTabla tr.dias i.lunes { display: inline-block; width: 3px; height: 3px; border-radius: 50%; background: currentColor; vertical-align: middle; }   /* el punto de los lunes (2026-11-30, el usuario: "cambia las M de clac por puntos") */
   .calendario .calTabla tr.dias th { font-size: inherit; line-height: 0; padding: 0 2px 2px 0; }
   .calendario:not(.semana) .calTabla tr.dias td { text-align: left; overflow: visible; white-space: nowrap; }
-  .calendario.unMes .calTabla tr.dias td { text-align: center; }   /* el mes: los días de la semana, centrados en su columna */
+  /* el mes: abajo, los días de la semana, centrados en su columna; arriba, el nombre del mes, de título, centrado (2026-12-11, el usuario: «titulo arriba DEC , dias abajo») */
+  .calendario.unMes .calTabla tr.dias td { text-align: center; }
+  .calendario.unMes .calTabla tr.dias td.titulo { text-align: center; font-family: var(--letraNum); letter-spacing: .05em; color: var(--texto); }
   .calendario.semana .fondo.arriba { top: 0; height: 10px; }
   .calendario.semana .fondo.abajo { top: 12px; height: 36px; }
   .calendario.semana .linea { position: absolute; left: 0; right: 0; height: 6px; }
@@ -2119,33 +2128,75 @@ function pintaCalendario(lineas, visible, soloDias, anyo, semana, favs = []){   
   for (const [k, c] of cuenta) if (filas.includes(Math.floor(k / 32)) && fechaClave(k) >= hoy) for (const l in c) maxCalor[l] = Math.max(maxCalor[l] || 0, c[l]);
   tiposVista.push(...CAL_TIPOS.filter(l => maxCalor[l]));   // (los tipos que salen en la vista: una columna cada uno en cada día)
   if (unMes){
-    // el mes, la tabla clásica de un calendario (2026-12-02, el usuario: "para month representamos el mes como la tabla clasica del calendario"): de lunes a
-    // domingo, una fila por semana, cada día con su número y su mapa de calor; los que ya pasaron, con su número y sin color; los de fuera del mes, en blanco.
-    // De la altura del año (201 px, la del mapa). Antes, el mes en una fila, todos sus días a lo ancho (2026-11-16, "cal por mes el mes ocupa del 100% del espacio")
-    const m = filas[0], {primero, hueco, ult} = meses[m], semanas = Math.ceil((hueco + ult) / 7);
-    tabla.style.setProperty('--semanas', semanas);
-    for (let s = 0; s < semanas; s++){
-      const tr_ = tabla.insertRow(), th = document.createElement('th');
-      if (s == 0){   // el nombre del mes, en su primera semana
-        th.textContent = tr(MESES[primero.getMonth()]);
-        th.classList.toggle('conEventos', conEventos.has(m));
-        th.classList.toggle('elegido', m == mesSel);
-      }
-      tr_.appendChild(th);
-      for (let c = 0; c < 7; c++){
-        const td = tr_.insertCell(), dia = s * 7 + c - hueco + 1;
-        if (dia < 1 || dia > ult) continue;
-        td.appendChild(document.createElement('span')).className = 'num';
-        td.lastChild.textContent = dia;
-        if (new Date(primero.getFullYear(), primero.getMonth(), dia) < hoy){ td.className = 'pasado'; continue; }
-        td.className = 'd';
-        td.dataset.k = m * 32 + dia;   // su clave (calClave), para iluminarlo (iluminaCal)
-        pintaCalor(td, m * 32 + dia);
+    // el mes (2026-12-11, el usuario: «cambia la vista mensual igual que la vista anual, eje x dias, una barra horizontal por cada evento», «titulo arriba DEC ,
+    // dias abajo» y «dias por semanas eje y , eje x los dias»; antes, 2026-12-02, la tabla clásica de un calendario con su mapa de calor; y un rato, los días
+    // del mes en una fila): una fila por semana (eje y; a la izquierda, su primer día del mes), de lunes a domingo (eje x; abajo, MON...SUN) y arriba el nombre
+    // del mes, de título; los días de antes de hoy y los de fuera del mes, sin celda (como en el año). Cada ficha, una barra de su primer a su último día
+    // seguidos de cada semana (un evento que pasa del domingo sigue en la fila de abajo; una regular, una por cada vez), del color de su tipo, entera, con su
+    // nombre al pasar por encima; sin pisarse: cada una en el primer carril libre de su semana, los de cada tipo juntos (festival arriba: CAL_TIPOS). Todas las
+    // semanas con carriles del mismo alto: 8 px como mucho; si son muchos, más finos, para que quepan todas (el calendario, todo el listado). De la altura del año
+    const m = filas[0], {primero, hueco, ult} = meses[m], semanas = Math.ceil((hueco + ult) / 7), w = Math.max(1, Math.floor(($('calendario').clientWidth - CAL_TH) / 7));
+    const pos = dia => ({s: Math.floor((hueco + dia - 1) / 7), c: (hueco + dia - 1) % 7});   // la fila (semana) y la columna (día de la semana) de un día
+    const enMes = k => Math.floor(k / 32) == m && fechaClave(k) >= hoy && vale(k);
+    const tramos = [], vistas = new Set();
+    for (const {p, dia} of lineas){
+      const l = letraTipo(p);
+      if (!CAL_TIPOS.includes(l) || vistas.has(p)) continue;
+      vistas.add(p);
+      const ks = (ocurrencias(p) ? ocurrencias(p).filter(d => d < CAL_HASTA).map(calClave) : leeEvt(p.fechaOrig) ? diasCalendario(p) : diasLinea(p, dia)).filter(enMes).sort((x, y) => x - y);
+      for (let i = 0; i < ks.length;){   // los días seguidos de la misma semana, una barra
+        let j = i;
+        while (j + 1 < ks.length && ks[j + 1] == ks[j] + 1 && pos(ks[j + 1] % 32).s == pos(ks[i] % 32).s) j++;
+        const x = pos(ks[i] % 32), y = pos(ks[j] % 32);
+        tramos.push({p, l, s: x.s, a: x.c, b: y.c});
+        i = j + 1;
       }
     }
-    const leyenda = leyendaArriba(tabla);   // arriba, los días de la semana, de lunes a domingo
-    for (let c = 0; c < 7; c++) leyenda.insertCell().textContent = tr(DIAS_SEM[(c + 1) % 7]);
-    ajustaCalendario(tabla, 7, 3);
+    let carriles = 1;   // los de la semana que más tiene
+    for (let s = 0; s < semanas; s++){
+      let n = 0;
+      for (const l of CAL_TIPOS){
+        const fin = [];   // cada carril de este tipo, la última columna que ocupa
+        for (const x of tramos.filter(x => x.s == s && x.l == l).sort((x, y) => x.a - y.a || y.b - x.b || porNombre(x.p.nombre, y.p.nombre))){
+          let c = fin.findIndex(f => f < x.a);
+          if (c < 0) c = fin.push(0) - 1;
+          fin[c] = x.b;
+          x.carril = n + c;
+        }
+        n += fin.length;
+      }
+      carriles = Math.max(carriles, n);
+    }
+    // el alto de cada semana: el del año (CAL_ALTO), sin el título y los días (16 px cada uno) ni lo que separa las filas (3 px), a partes iguales
+    const ALTO = Math.floor((CAL_ALTO - 2 * 16 - 3 * (semanas + 3)) / semanas), paso = Math.min(8, (ALTO - 2) / carriles), alto = paso >= 4 ? paso - 2 : paso >= 2 ? paso - 1 : paso;
+    const celdas = [];
+    for (let s = 0; s < semanas; s++){
+      const fila = tabla.insertRow(), th = fila.appendChild(document.createElement('th'));
+      th.textContent = Math.max(1, s * 7 - hueco + 1);   // (eje y: el primer día del mes de la semana)
+      th.style.height = ALTO + 'px';
+      celdas[s] = [];
+      for (let c = 0; c < 7; c++){
+        const td = celdas[s][c] = fila.insertCell(), dia = s * 7 + c - hueco + 1;
+        td.style.height = ALTO + 'px';
+        if (dia >= 1 && dia <= ult && new Date(primero.getFullYear(), primero.getMonth(), dia) >= hoy) td.className = 'd';   // (sin data-k: lo de la ficha abierta, en sus barras; iluminaCal)
+      }
+    }
+    for (const x of tramos){
+      const i = celdas[x.s][x.a].appendChild(document.createElement('i'));
+      i.className = 'barra l' + x.l;
+      i.dataset.id = x.p.id;
+      i.title = x.p.nombre;
+      Object.assign(i.style, {top: (1 + x.carril * paso).toFixed(2) + 'px', height: alto.toFixed(2) + 'px', width: (x.b - x.a + 1) * w - 2 + 'px'});
+    }
+    const titulo = leyendaArriba(tabla).insertCell();   // arriba, el ocultador y el nombre del mes, centrado
+    titulo.colSpan = 7;
+    titulo.className = 'titulo';
+    titulo.textContent = tr(MESES[primero.getMonth()]);
+    const abajo = tabla.insertRow();   // abajo, los días de la semana, de lunes a domingo
+    abajo.className = 'dias';
+    abajo.appendChild(document.createElement('th'));
+    for (let c = 0; c < 7; c++) abajo.insertCell().textContent = tr(DIAS_SEM[(c + 1) % 7]);
+    ajustaCalendario(tabla, 7);
     div.replaceChildren(tabla);
     return iluminaCal();
   }
@@ -3198,7 +3249,7 @@ function buscaRuta(){   // el ?... de la ruta
 }
 function urlRuta(tw, mas = ''){   // tw: la de tangoworld (los mismos parámetros; publicada, /i del Worker; en local, app.tw); mas: otro parámetro (&s=venue: un see by)
   const busca = (tw ? buscaRuta().replace(/([?&]b=)fes\b/, '$1' + EVT) : buscaRuta()) + mas;   // tangoworld solo conoce evt
-  if (tw) return URL_FICHA ? URL_FICHA.replace(/\/w$/, '/i') + busca : new URL('../app.tw/run.htm', location.href).href + busca;
+  if (tw) return URL_FICHA ? URL_FICHA.replace(/\/w$/, '/i') + busca : new URL('../app.tw/index.htm', location.href).href + busca;
   return URL_FICHA ? URL_FICHA + busca : location.origin + location.pathname + busca + location.hash;   // publicada, el Worker (/w; /i para tangoworld): sin la clave a la vista
 }
 

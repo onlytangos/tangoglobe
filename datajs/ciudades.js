@@ -1,5 +1,5 @@
 // ciudades.js : coordenadas [lat, lon] de cada "País|Ciudad" de los datos, para
-// el mapa de app.tg/run.htm. Copia de CIUDAD_COORD de import/geo.py (corregir
+// el mapa de app.tg/index.htm. Copia de CIUDAD_COORD de import/geo.py (corregir
 // allí): la escribe import/coords.py en cada join (y en --res2, coords.py busca). null: no encontrada.
 var CIUDADES_COORD = {
 "Argentina|Avellaneda": [-34.6648, -58.3628],
