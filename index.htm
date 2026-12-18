@@ -1116,29 +1116,57 @@ function opciones(sel, valores, etiqueta, cuenta, todos = 'all', logo = null){
   if (sel.selectedIndex < 0) sel.value = TODOS;
 }
 
+function resumenEvento(e){
+  const u = /^https?:\/\//.test(e[CAMPO.urlfb] || '') ? e[CAMPO.urlfb] : '';
+  const webs = [...(u && !esFb(u) ? [u] : []), ...(leeVarios(e).www || []).filter(w => /^https?:\/\//.test(w))];
+  const fb = esFb(u) ? u : '', www = webs.find(w => !esAgendaWeb(w)) || webs[0] || '';
+
+  const estado = leeVarios(e).ext ? 'ext' : fechaDe(e) ? 'fecha' : 'sin';
+
+  const f = fechaDe(e).split('.');
+  const cuando = f[0] == 'EVT' ? new Date(parseInt(f[4]), parseInt(f[1]), parseInt(f[3]) || 1) : f[0] == 'REG' ? proximaReg(fechaDe(e)) : null;
+  return {nombre: e[CAMPO.name], fb, www, estado, cuando: cuando && !isNaN(cuando) ? cuando : null};
+}
+
+function ponEvento(mapa, k, ev){
+  if (!mapa.has(k)) mapa.set(k, []);
+  const suyos = mapa.get(k), i = suyos.findIndex(x => x.nombre == ev.nombre);
+  if (i < 0) suyos.push(ev);
+  else if (ordenOrganiza(ev, suyos[i]) < 0) suyos[i] = ev;
+}
+
 function organizadores(){
   const organiza = new Map();
   for (const e of eventosTango()){
     if (e[CAMPO.tipo] == 'venue') continue;
-
-    const u = /^https?:\/\//.test(e[CAMPO.urlfb] || '') ? e[CAMPO.urlfb] : '';
-    const webs = [...(u && !esFb(u) ? [u] : []), ...(leeVarios(e).www || []).filter(w => /^https?:\/\//.test(w))];
-    const fb = esFb(u) ? u : '', www = webs.find(w => !esAgendaWeb(w)) || webs[0] || '';
-
-    const estado = leeVarios(e).ext ? 'ext' : fechaDe(e) ? 'fecha' : 'sin';
-
-    const f = fechaDe(e).split('.');
-    const cuando = f[0] == 'EVT' ? new Date(parseInt(f[4]), parseInt(f[1]), parseInt(f[3]) || 1) : f[0] == 'REG' ? proximaReg(fechaDe(e)) : null;
-    const ev = {nombre: e[CAMPO.name], fb, www, estado, cuando: cuando && !isNaN(cuando) ? cuando : null};
-    for (const o of orgsDe(e)){
-      if (!organiza.has(o)) organiza.set(o, []);
-      const suyos = organiza.get(o), i = suyos.findIndex(x => x.nombre == e[CAMPO.name]);
-      if (i < 0) suyos.push(ev);
-      else if (ordenOrganiza(ev, suyos[i]) < 0) suyos[i] = ev;
-    }
+    const ev = resumenEvento(e);
+    for (const o of orgsDe(e)) ponEvento(organiza, o, ev);
   }
   for (const suyos of organiza.values()) suyos.sort(ordenOrganiza);
   return organiza;
+}
+
+function festivalesDeArtistas(){
+  const de = new Map();
+  for (const e of eventosTango()){
+    const ids = leeVarios(e).mid || [];
+    if (!ids.length) continue;
+    const ev = resumenEvento(e);
+    for (const i of ids) ponEvento(de, i, ev);
+  }
+  for (const c of personasTango()){
+    if (String(c[CAMPO.tipo]).trim() != 'couple') continue;
+    const v = leeVarios(c);
+    for (const ev of de.get(idDe(c)) || []) for (const i of [...(v.ai1 || []), ...(v.ai2 || [])]) ponEvento(de, i, ev);
+  }
+  return de;
+}
+let festivales = null;
+function festivalesDe(ids){
+  festivales = festivales || festivalesDeArtistas();
+  const suyos = new Map();
+  for (const i of ids) for (const ev of festivales.get(i) || []) ponEvento(suyos, '', ev);
+  return (suyos.get('') || []).sort(ordenOrganiza);
 }
 
 function ordenOrganiza(a, b){
@@ -1535,7 +1563,7 @@ function rellenaPersona(c, p){
   }
 
   const estados = new Set();
-  for (const ev of eventos){
+  const lineaEvento = ev => {
     const e = document.createElement('p');
     e.className = 'organiza';
     const estado = ESTADO_ORGANIZA[ev.estado] ? ev.estado : 'sin';
@@ -1557,6 +1585,15 @@ function rellenaPersona(c, p){
       e.append(' ', a);
     }
     d.appendChild(e);
+  };
+  for (const ev of eventos) lineaEvento(ev);
+  const fest = festivalesDe(p.ids);
+  if (fest.length){
+    const t = document.createElement('p');
+    t.className = 'organiza';
+    t.append(rotulo('teaching at'));
+    d.appendChild(t);
+    for (const ev of fest) lineaEvento(ev);
   }
 
   if (estados.size){
